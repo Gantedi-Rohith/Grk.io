@@ -123,7 +123,7 @@ export const projects = [
     name: "RM-EYE",
     description: "Real-time monitoring application for transformers, cables, motors, and other assets with IoT sensors integration.",
     technologies: ["Angular", "SignalR", "MQTT", "TypeScript", "IoT"],
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop",
+    image: "https://grkcodes.in/assets/img/logoRM.png",
     link: "#"
   },
   {
@@ -131,7 +131,7 @@ export const projects = [
     name: "Aryabhatta 2.0",
     description: "B2B EMI Collections App with Razorpay integration. Collected over 23 Lakh+ EMIs and 550+ Crores.",
     technologies: ["Ionic", "Angular", "Firebase", "Razorpay"],
-    image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&h=600&fit=crop",
+    image: "https://grkcodes.in/assets/img/Pragati.png",
     link: "#"
   },
   {
@@ -139,7 +139,7 @@ export const projects = [
     name: "Aryabhatta 3.0",
     description: "Loan onboarding and disbursement application with facial liveness checks, OCR, and validations.",
     technologies: ["React", "OCR", "Facial Recognition", "TypeScript"],
-    image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800&h=600&fit=crop",
+    image: "https://grkcodes.in/assets/img/LOS.png",
     link: "#"
   },
   {
@@ -147,7 +147,7 @@ export const projects = [
     name: "BASS by ITUS",
     description: "B2B insurance brokering app for POSPs with integration of multiple insurance companies.",
     technologies: ["Ionic", "Angular", "Firebase", "CCAvenue"],
-    image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&h=600&fit=crop",
+    image: "https://grkcodes.in/assets/img/Bass.JPG",
     link: "https://play.google.com/store/apps/details?id=io.itus.bass&hl=en_US"
   },
   {
@@ -155,7 +155,7 @@ export const projects = [
     name: "Kshema",
     description: "Crop insurance application with Google Maps integration and Video KYC feature.",
     technologies: ["Ionic", "Angular", "Google Maps", "Firebase"],
-    image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&h=600&fit=crop",
+    image: "https://grkcodes.in/assets/img/Kshema.PNG",
     link: "https://play.google.com/store/apps/details?id=app.iagri"
   },
   {
@@ -163,7 +163,7 @@ export const projects = [
     name: "VoteLogic",
     description: "Voting management application with secure authentication and real-time results.",
     technologies: ["Angular", "TypeScript", "Firebase"],
-    image: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?w=800&h=600&fit=crop",
+    image: "https://grkcodes.in/assets/img/VoteLogic.png",
     link: "#"
   }
 ];
