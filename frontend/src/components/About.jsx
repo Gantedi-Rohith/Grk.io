@@ -88,32 +88,32 @@ const About = () => {
 
           {/* About Content */}
           <div className="space-y-6">
-            <h3 className="text-3xl font-bold text-white">{personalInfo.title}</h3>
-            <p className="text-gray-300 leading-relaxed">{personalInfo.bio}</p>
+            <h3 className="text-3xl font-bold text-white animate-slide-in-right">{personalInfo.title}</h3>
+            <p className="text-gray-300 leading-relaxed animate-fade-in-delayed">{personalInfo.bio}</p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="flex items-center gap-3 text-gray-300">
+              <div className="flex items-center gap-3 text-gray-300 transform hover:translate-x-2 transition-transform duration-300">
                 <Calendar className="text-cyan-400" size={20} />
                 <div>
                   <p className="text-sm text-gray-500">Birthday</p>
                   <p className="font-medium">{personalInfo.birthday}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 text-gray-300">
+              <div className="flex items-center gap-3 text-gray-300 transform hover:translate-x-2 transition-transform duration-300">
                 <Award className="text-cyan-400" size={20} />
                 <div>
                   <p className="text-sm text-gray-500">Degree</p>
                   <p className="font-medium">{personalInfo.degree}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 text-gray-300">
+              <div className="flex items-center gap-3 text-gray-300 transform hover:translate-x-2 transition-transform duration-300">
                 <MapPin className="text-cyan-400" size={20} />
                 <div>
                   <p className="text-sm text-gray-500">Location</p>
                   <p className="font-medium">{personalInfo.location}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 text-gray-300">
+              <div className="flex items-center gap-3 text-gray-300 transform hover:translate-x-2 transition-transform duration-300">
                 <Briefcase className="text-cyan-400" size={20} />
                 <div>
                   <p className="text-sm text-gray-500">Age</p>
