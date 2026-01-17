@@ -45,61 +45,73 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-black via-slate-900 to-slate-800">
-      <canvas ref={canvasRef} className="absolute inset-0" />
-
-      {/* Floating 3D shapes */}
+    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Floating 3D shapes with enhanced animation */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="floating-shape absolute top-20 left-10 w-32 h-32 bg-gradient-to-br from-cyan-400/20 to-teal-400/20 rounded-3xl transform rotate-45" style={{ animation: 'float 6s ease-in-out infinite' }} />
-        <div className="floating-shape absolute top-40 right-20 w-24 h-24 bg-gradient-to-br from-cyan-400/10 to-teal-400/10 rounded-full" style={{ animation: 'float 8s ease-in-out infinite' }} />
-        <div className="floating-shape absolute bottom-20 left-1/4 w-40 h-40 bg-gradient-to-br from-cyan-400/10 to-teal-400/10 rounded-2xl transform -rotate-12" style={{ animation: 'float 7s ease-in-out infinite' }} />
+        <div 
+          className="floating-shape absolute top-20 left-10 w-32 h-32 bg-gradient-to-br from-cyan-400/20 to-teal-400/20 rounded-3xl transform rotate-45 animate-float-slow" 
+        />
+        <div 
+          className="floating-shape absolute top-40 right-20 w-24 h-24 bg-gradient-to-br from-cyan-400/10 to-teal-400/10 rounded-full animate-float-medium" 
+        />
+        <div 
+          className="floating-shape absolute bottom-20 left-1/4 w-40 h-40 bg-gradient-to-br from-cyan-400/10 to-teal-400/10 rounded-2xl transform -rotate-12 animate-float-fast" 
+        />
+        <div 
+          className="floating-shape absolute bottom-40 right-1/4 w-28 h-28 bg-gradient-to-br from-cyan-400/15 to-teal-400/15 rounded-3xl transform rotate-45 animate-float-medium" 
+        />
       </div>
 
       <div className="relative z-10 container mx-auto px-4 text-center">
-        <div className="max-w-4xl mx-auto space-y-6 animate-fade-in">
-          <div className="inline-block">
-            <span className="inline-block px-4 py-2 bg-cyan-400/10 border border-cyan-400/30 rounded-full text-cyan-400 text-sm font-medium mb-4">
+        <div className="max-w-4xl mx-auto space-y-6 animate-fade-in-up">
+          <div className="inline-block animate-bounce-slow">
+            <span className="inline-block px-4 py-2 bg-cyan-400/10 border border-cyan-400/30 rounded-full text-cyan-400 text-sm font-medium mb-4 backdrop-blur-sm">
               Welcome to my portfolio
             </span>
           </div>
 
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">
-            Hi, I'm <span className="bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent">{personalInfo.name}</span>
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4 animate-slide-down">
+            Hi, I'm <span className="bg-gradient-to-r from-cyan-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent animate-gradient">
+              {personalInfo.name}
+            </span>
           </h1>
 
-          <p className="text-xl md:text-2xl text-gray-300 mb-2">
-            {personalInfo.title}
-          </p>
+          <div className="h-8 mb-2">
+            <p className="text-xl md:text-2xl text-gray-300">
+              <span className="text-cyan-400">{text}</span>
+              <span className="animate-blink">|</span>
+            </p>
+          </div>
 
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto mb-8">
+          <p className="text-lg text-gray-400 max-w-2xl mx-auto mb-8 animate-fade-in">
             Crafting exceptional digital experiences through innovative design and robust development
           </p>
 
-          <div className="flex flex-wrap gap-4 justify-center mb-8">
+          <div className="flex flex-wrap gap-4 justify-center mb-8 animate-fade-in-up">
             <Button
               size="lg"
-              className="bg-cyan-400 hover:bg-cyan-500 text-black font-semibold transition-all duration-300 transform hover:scale-105"
+              className="bg-gradient-to-r from-cyan-400 to-teal-400 hover:from-cyan-500 hover:to-teal-500 text-black font-semibold transition-all duration-300 transform hover:scale-110 hover:shadow-2xl hover:shadow-cyan-400/50 animate-pulse-slow"
               onClick={(e) => scrollToSection(e, '#projects')}
             >
               View My Work
-              <ArrowRight className="ml-2" size={20} />
+              <ArrowRight className="ml-2 animate-bounce-horizontal" size={20} />
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black transition-all duration-300"
+              className="border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black transition-all duration-300 transform hover:scale-110 backdrop-blur-sm"
               onClick={(e) => scrollToSection(e, '#contact')}
             >
               Get In Touch
             </Button>
           </div>
 
-          <div className="flex gap-4 justify-center">
+          <div className="flex gap-4 justify-center animate-fade-in">
             <a
               href={personalInfo.social.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 bg-slate-800 hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-110"
+              className="p-3 bg-slate-800/50 backdrop-blur-sm hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
             >
               <Github size={24} />
             </a>
@@ -107,13 +119,13 @@ const Hero = () => {
               href={personalInfo.social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 bg-slate-800 hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-110"
+              className="p-3 bg-slate-800/50 backdrop-blur-sm hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
             >
               <Linkedin size={24} />
             </a>
             <a
               href={`mailto:${personalInfo.email}`}
-              className="p-3 bg-slate-800 hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-110"
+              className="p-3 bg-slate-800/50 backdrop-blur-sm hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
             >
               <Mail size={24} />
             </a>
@@ -122,19 +134,25 @@ const Hero = () => {
       </div>
 
       <style jsx>{`
-        @keyframes float {
-          0%, 100% {
-            transform: translateY(0) rotate(0deg);
-          }
-          50% {
-            transform: translateY(-20px) rotate(5deg);
-          }
+        @keyframes float-slow {
+          0%, 100% { transform: translateY(0) rotate(45deg); }
+          50% { transform: translateY(-30px) rotate(55deg); }
+        }
+        
+        @keyframes float-medium {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes float-fast {
+          0%, 100% { transform: translateY(0) rotate(-12deg); }
+          50% { transform: translateY(-25px) rotate(-2deg); }
         }
 
-        @keyframes fade-in {
+        @keyframes fade-in-up {
           from {
             opacity: 0;
-            transform: translateY(20px);
+            transform: translateY(30px);
           }
           to {
             opacity: 1;
@@ -142,12 +160,95 @@ const Hero = () => {
           }
         }
 
-        .animate-fade-in {
-          animation: fade-in 1s ease-out;
+        @keyframes slide-down {
+          from {
+            opacity: 0;
+            transform: translateY(-30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes fade-in {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+
+        @keyframes blink {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0; }
+        }
+
+        @keyframes bounce-slow {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-10px); }
+        }
+
+        @keyframes bounce-horizontal {
+          0%, 100% { transform: translateX(0); }
+          50% { transform: translateX(5px); }
+        }
+
+        @keyframes gradient {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulse-slow {
+          0%, 100% { box-shadow: 0 0 20px rgba(6, 182, 212, 0.5); }
+          50% { box-shadow: 0 0 40px rgba(6, 182, 212, 0.8); }
         }
 
         .floating-shape {
           filter: blur(40px);
+        }
+
+        .animate-float-slow {
+          animation: float-slow 8s ease-in-out infinite;
+        }
+
+        .animate-float-medium {
+          animation: float-medium 6s ease-in-out infinite;
+        }
+
+        .animate-float-fast {
+          animation: float-fast 5s ease-in-out infinite;
+        }
+
+        .animate-fade-in-up {
+          animation: fade-in-up 1s ease-out;
+        }
+
+        .animate-slide-down {
+          animation: slide-down 1s ease-out;
+        }
+
+        .animate-fade-in {
+          animation: fade-in 1.5s ease-out;
+        }
+
+        .animate-blink {
+          animation: blink 1s infinite;
+        }
+
+        .animate-bounce-slow {
+          animation: bounce-slow 3s ease-in-out infinite;
+        }
+
+        .animate-bounce-horizontal {
+          animation: bounce-horizontal 1.5s ease-in-out infinite;
+        }
+
+        .animate-gradient {
+          background-size: 200% 200%;
+          animation: gradient 3s ease infinite;
+        }
+
+        .animate-pulse-slow {
+          animation: pulse-slow 2s ease-in-out infinite;
         }
       `}</style>
     </section>
