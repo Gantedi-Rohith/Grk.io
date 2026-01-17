@@ -70,7 +70,7 @@ const Projects = () => {
               {/* Project Content */}
               <div className="p-6 space-y-4">
                 <div className="flex items-start justify-between">
-                  <h3 className="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">
+                  <h3 className="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors duration-300">
                     {project.name}
                   </h3>
                   {project.link !== '#' && (
@@ -78,21 +78,26 @@ const Projects = () => {
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 bg-slate-700 hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-110"
+                      className="p-2 bg-slate-700 hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
                     >
                       <ExternalLink size={18} />
                     </a>
                   )}
                 </div>
 
-                <p className="text-gray-300 text-sm">{project.description}</p>
+                <p className="text-gray-300 text-sm line-clamp-3">{project.description}</p>
 
                 <div className="flex flex-wrap gap-2">
-                  {project.technologies.map((tech) => (
+                  {project.technologies.map((tech, techIndex) => (
                     <Badge
                       key={tech}
                       variant="outline"
-                      className="border-cyan-400/30 text-cyan-400 hover:bg-cyan-400/10"
+                      className="border-cyan-400/30 text-cyan-400 hover:bg-cyan-400/10 transform hover:scale-110 transition-all duration-300"
+                      style={{
+                        animation: inView
+                          ? `fadeIn 0.5s ease-out ${(index * 0.1) + (techIndex * 0.05)}s both`
+                          : 'none'
+                      }}
                     >
                       {tech}
                     </Badge>
@@ -113,6 +118,17 @@ const Projects = () => {
           to {
             opacity: 1;
             transform: translateY(0);
+          }
+        }
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: scale(0.8);
+          }
+          to {
+            opacity: 1;
+            transform: scale(1);
           }
         }
       `}</style>
