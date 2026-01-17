@@ -129,9 +129,12 @@ const About = () => {
           {stats.map((stat, index) => (
             <Card
               key={index}
-              className="bg-slate-800/50 backdrop-blur-sm border-slate-700 hover:border-cyan-400 transition-all duration-300 p-6 text-center group transform hover:scale-105"
+              className="bg-slate-800/50 backdrop-blur-sm border-slate-700 hover:border-cyan-400 transition-all duration-300 p-6 text-center group transform hover:scale-110 hover:-translate-y-2 hover:shadow-2xl hover:shadow-cyan-400/50"
+              style={{
+                animation: inView ? `popIn 0.5s ease-out ${index * 0.1}s both` : 'none'
+              }}
             >
-              <div className="text-4xl font-bold bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent mb-2">
+              <div className="text-4xl font-bold bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform">
                 {counters[index]}+
               </div>
               <div className="text-gray-400 text-sm">{stat.label}</div>
@@ -139,6 +142,60 @@ const About = () => {
           ))}
         </div>
       </div>
+
+      <style jsx>{`
+        @keyframes popIn {
+          from {
+            opacity: 0;
+            transform: scale(0.5);
+          }
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+
+        @keyframes float {
+          0%, 100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(-10px);
+          }
+        }
+
+        @keyframes slide-in-right {
+          from {
+            opacity: 0;
+            transform: translateX(-50px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+
+        @keyframes fade-in-delayed {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+
+        .animate-float {
+          animation: float 3s ease-in-out infinite;
+        }
+
+        .animate-slide-in-right {
+          animation: slide-in-right 0.8s ease-out;
+        }
+
+        .animate-fade-in-delayed {
+          animation: fade-in-delayed 1.2s ease-out;
+        }
+      `}</style>
     </section>
   );
 };
