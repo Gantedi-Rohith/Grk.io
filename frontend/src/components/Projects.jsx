@@ -46,7 +46,7 @@ const Projects = () => {
           {projects.map((project, index) => (
             <Card
               key={project.id}
-              className="bg-slate-800/50 backdrop-blur-sm border-slate-700 hover:border-cyan-400 transition-all duration-300 overflow-hidden group"
+              className="bg-slate-800/50 backdrop-blur-sm border-slate-700 hover:border-cyan-400 transition-all duration-500 overflow-hidden group transform hover:scale-105 hover:-rotate-1 hover:shadow-2xl hover:shadow-cyan-400/30"
               style={{
                 animation: inView
                   ? `slideUp 0.6s ease-out ${index * 0.1}s both`
@@ -54,13 +54,17 @@ const Projects = () => {
               }}
             >
               {/* Project Image */}
-              <div className="relative h-48 overflow-hidden">
+              <div className="relative h-48 overflow-hidden bg-slate-900">
                 <img
                   src={project.image}
                   alt={project.name}
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-contain transform group-hover:scale-110 transition-transform duration-700"
+                  onError={(e) => {
+                    e.target.style.objectFit = 'cover';
+                  }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-60"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500"></div>
+                <div className="absolute inset-0 bg-cyan-400/0 group-hover:bg-cyan-400/10 transition-colors duration-500"></div>
               </div>
 
               {/* Project Content */}
