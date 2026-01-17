@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Briefcase, ChevronDown } from 'lucide-react';
+import { Briefcase, MapPin, Calendar, ChevronRight, Award, TrendingUp } from 'lucide-react';
 import { experience } from '../data/mock';
 import { Card } from './ui/card';
 
 const Experience = () => {
   const [inView, setInView] = useState(false);
-  const [expandedId, setExpandedId] = useState(null);
+  const [selectedExp, setSelectedExp] = useState(null);
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -29,92 +29,193 @@ const Experience = () => {
     <section
       id="experience"
       ref={sectionRef}
-      className="py-20 bg-gradient-to-b from-slate-900 to-black"
+      className="py-20 relative overflow-hidden"
     >
-      <div className="container mx-auto px-4">
+      {/* Animated gradient orbs */}
+      <div className="absolute top-20 left-10 w-72 h-72 bg-cyan-400/10 rounded-full blur-3xl animate-pulse-slow"></div>
+      <div className="absolute bottom-20 right-10 w-96 h-96 bg-teal-400/10 rounded-full blur-3xl animate-pulse-slower"></div>
+
+      <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Work <span className="bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent">Experience</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 animate-fade-in">
+            Professional <span className="bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent">Journey</span>
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-cyan-400 to-teal-400 mx-auto rounded-full"></div>
+          <p className="text-gray-400 mt-4 max-w-2xl mx-auto">
+            My career path and professional achievements
+          </p>
         </div>
 
-        <div className="max-w-4xl mx-auto relative">
-          {/* Timeline line */}
-          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyan-400 to-teal-400 transform md:-translate-x-1/2"></div>
+        <div className="max-w-6xl mx-auto">
+          <div className="space-y-8">
+            {experience.map((exp, index) => (
+              <Card
+                key={exp.id}
+                className="bg-slate-800/30 backdrop-blur-md border-slate-700/50 hover:border-cyan-400/50 transition-all duration-500 overflow-hidden group"
+                style={{
+                  animation: inView
+                    ? `slideInFromSide 0.8s ease-out ${index * 0.2}s both`
+                    : 'none',
+                  transform: selectedExp === exp.id ? 'scale(1.02)' : 'scale(1)'
+                }}
+                onClick={() => setSelectedExp(selectedExp === exp.id ? null : exp.id)}
+              >
+                <div className="p-8">
+                  {/* Header */}
+                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
+                    <div className="flex items-start gap-4 flex-1">
+                      {/* Icon with animated border */}
+                      <div className="relative">
+                        <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-teal-400 rounded-xl blur group-hover:blur-lg transition-all duration-300"></div>
+                        <div className="relative p-4 bg-slate-900 rounded-xl group-hover:scale-110 transition-transform duration-300">
+                          <Briefcase className="text-cyan-400" size={28} />
+                        </div>
+                      </div>
 
-          {experience.map((exp, index) => (
-            <div
-              key={exp.id}
-              className={`relative mb-12 ${
-                index % 2 === 0 ? 'md:pr-1/2' : 'md:pl-1/2 md:text-left'
-              }`}
-              style={{
-                animation: inView
-                  ? `fadeInUp 0.6s ease-out ${index * 0.2}s both`
-                  : 'none'
-              }}
-            >
-              {/* Timeline dot */}
-              <div className="absolute left-8 md:left-1/2 w-4 h-4 bg-cyan-400 rounded-full transform -translate-x-1/2 md:translate-x-0 border-4 border-black z-10"></div>
-
-              <Card className="ml-16 md:ml-0 bg-slate-800/50 backdrop-blur-sm border-slate-700 hover:border-cyan-400 transition-all duration-300 p-6 group">
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 bg-cyan-400/10 rounded-lg group-hover:bg-cyan-400/20 transition-colors">
-                      <Briefcase className="text-cyan-400" size={24} />
+                      {/* Title and company */}
+                      <div className="flex-1">
+                        <h3 className="text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors duration-300 mb-2">
+                          {exp.title}
+                        </h3>
+                        <div className="flex flex-wrap items-center gap-4 text-gray-300">
+                          <div className="flex items-center gap-2">
+                            <TrendingUp className="text-cyan-400" size={18} />
+                            <span className="font-semibold text-cyan-400">{exp.company}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <MapPin className="text-gray-400" size={16} />
+                            <span className="text-sm">{exp.location}</span>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">
-                        {exp.title}
-                      </h3>
-                      <p className="text-cyan-400 font-medium">{exp.company}</p>
-                      <p className="text-gray-400 text-sm">{exp.location}</p>
+
+                    {/* Period badge */}
+                    <div className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-cyan-400/10 to-teal-400/10 border border-cyan-400/30 rounded-full backdrop-blur-sm">
+                      <Calendar className="text-cyan-400" size={16} />
+                      <span className="text-sm text-cyan-400 font-medium">{exp.period}</span>
                     </div>
                   </div>
-                  <span className="text-sm text-gray-400 bg-slate-700 px-3 py-1 rounded-full">
-                    {exp.period}
-                  </span>
+
+                  {/* Description */}
+                  <div className="mb-6 pl-0 md:pl-20">
+                    <p className="text-gray-300 leading-relaxed">{exp.description}</p>
+                  </div>
+
+                  {/* Responsibilities toggle */}
+                  <div className="pl-0 md:pl-20">
+                    <button
+                      className="flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors text-sm font-medium group/btn mb-4"
+                    >
+                      <ChevronRight
+                        size={18}
+                        className={`transform transition-transform duration-300 ${
+                          selectedExp === exp.id ? 'rotate-90' : ''
+                        }`}
+                      />
+                      <span>Key Achievements & Responsibilities</span>
+                      <div className="h-px flex-1 bg-gradient-to-r from-cyan-400/50 to-transparent group-hover/btn:from-cyan-400 transition-colors"></div>
+                    </button>
+
+                    {/* Animated responsibilities list */}
+                    <div
+                      className={`overflow-hidden transition-all duration-500 ease-in-out ${
+                        selectedExp === exp.id ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'
+                      }`}
+                    >
+                      <div className="space-y-3 pt-2">
+                        {exp.responsibilities.map((resp, idx) => (
+                          <div
+                            key={idx}
+                            className="flex items-start gap-3 group/item"
+                            style={{
+                              animation: selectedExp === exp.id
+                                ? `fadeInLeft 0.5s ease-out ${idx * 0.1}s both`
+                                : 'none'
+                            }}
+                          >
+                            <div className="mt-1.5">
+                              <div className="w-2 h-2 bg-gradient-to-r from-cyan-400 to-teal-400 rounded-full group-hover/item:scale-150 transition-transform duration-300"></div>
+                            </div>
+                            <p className="text-gray-300 text-sm leading-relaxed flex-1 group-hover/item:text-white transition-colors">
+                              {resp}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Hover indicator */}
+                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 to-teal-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
                 </div>
-
-                <p className="text-gray-300 mb-4">{exp.description}</p>
-
-                <button
-                  onClick={() =>
-                    setExpandedId(expandedId === exp.id ? null : exp.id)
-                  }
-                  className="flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors text-sm font-medium"
-                >
-                  {expandedId === exp.id ? 'Hide' : 'Show'} Responsibilities
-                  <ChevronDown
-                    size={16}
-                    className={`transform transition-transform ${
-                      expandedId === exp.id ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-
-                {expandedId === exp.id && (
-                  <ul className="mt-4 space-y-2 border-t border-slate-700 pt-4">
-                    {exp.responsibilities.map((resp, idx) => (
-                      <li key={idx} className="text-gray-300 text-sm flex items-start gap-2">
-                        <span className="text-cyan-400 mt-1">•</span>
-                        <span>{resp}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </Card>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
 
       <style jsx>{`
-        @keyframes fadeInUp {
+        @keyframes slideInFromSide {
           from {
             opacity: 0;
-            transform: translateY(30px);
+            transform: translateX(-100px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+
+        @keyframes fadeInLeft {
+          from {
+            opacity: 0;
+            transform: translateX(-20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+
+        @keyframes pulse-slow {
+          0%, 100% {
+            opacity: 0.3;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 0.5;
+            transform: scale(1.1);
+          }
+        }
+
+        @keyframes pulse-slower {
+          0%, 100% {
+            opacity: 0.2;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 0.4;
+            transform: scale(1.15);
+          }
+        }
+
+        .animate-pulse-slow {
+          animation: pulse-slow 4s ease-in-out infinite;
+        }
+
+        .animate-pulse-slower {
+          animation: pulse-slower 6s ease-in-out infinite;
+        }
+
+        .animate-fade-in {
+          animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(-20px);
           }
           to {
             opacity: 1;
