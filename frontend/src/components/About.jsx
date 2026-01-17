@@ -71,13 +71,16 @@ const About = () => {
         <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
           {/* Profile Image */}
           <div className="flex justify-center">
-            <div className="relative group">
-              <div className="absolute -inset-1 bg-gradient-to-r from-cyan-400 to-teal-400 rounded-lg blur opacity-75 group-hover:opacity-100 transition duration-300"></div>
-              <div className="relative w-80 h-80 bg-slate-800 rounded-lg overflow-hidden">
+            <div className="relative group animate-float">
+              <div className="absolute -inset-1 bg-gradient-to-r from-cyan-400 to-teal-400 rounded-lg blur opacity-75 group-hover:opacity-100 transition duration-300 animate-pulse"></div>
+              <div className="relative w-80 h-80 bg-slate-800 rounded-lg overflow-hidden transform group-hover:scale-105 transition-transform duration-500">
                 <img
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop"
+                  src="https://grkcodes.in/assets/img/me.JPG"
                   alt={personalInfo.name}
                   className="w-full h-full object-cover transform group-hover:scale-110 transition duration-500"
+                  onError={(e) => {
+                    e.target.src = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop";
+                  }}
                 />
               </div>
             </div>
