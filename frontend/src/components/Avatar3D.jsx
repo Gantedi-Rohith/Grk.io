@@ -2,26 +2,87 @@ import React, { useEffect, useRef, useState } from 'react';
 
 const Avatar3D = () => {
   const avatarRef = useRef(null);
+  const leftEyeRef = useRef(null);
+  const rightEyeRef = useRef(null);
+  const headRef = useRef(null);
+  const animationFrameRef = useRef(null);
+  
   const [rotation, setRotation] = useState({ x: 0, y: 0 });
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [eyePosition, setEyePosition] = useState({ x: 0, y: 0 });
+  const targetRotation = useRef({ x: 0, y: 0 });
+  const currentRotation = useRef({ x: 0, y: 0 });
+  const targetEyePos = useRef({ x: 0, y: 0 });
+  const currentEyePos = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
+    let lastTime = 0;
+    
     const handleMouseMove = (e) => {
       const rect = avatarRef.current?.getBoundingClientRect();
-      if (rect) {
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        
-        const rotateY = ((e.clientX - centerX) / (rect.width / 2)) * 25;
-        const rotateX = ((e.clientY - centerY) / (rect.height / 2)) * -25;
-        
-        setRotation({ x: rotateX, y: rotateY });
-        setMousePos({ x: e.clientX, y: e.clientY });
+      if (!rect) return;
+
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      
+      // Calculate angles with limits for natural movement
+      const deltaX = e.clientX - centerX;
+      const deltaY = e.clientY - centerY;
+      const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+      
+      // Head rotation (limited to ±15 degrees)
+      const maxRotation = 15;
+      const rotateY = Math.max(-maxRotation, Math.min(maxRotation, (deltaX / (rect.width / 2)) * maxRotation));
+      const rotateX = Math.max(-maxRotation, Math.min(maxRotation, (deltaY / (rect.height / 2)) * -maxRotation));
+      
+      targetRotation.current = { x: rotateX, y: rotateY };
+      
+      // Eye position (limited movement within eye socket)
+      const maxEyeMovement = 8;
+      const eyeX = Math.max(-maxEyeMovement, Math.min(maxEyeMovement, (deltaX / rect.width) * maxEyeMovement * 2));
+      const eyeY = Math.max(-maxEyeMovement, Math.min(maxEyeMovement, (deltaY / rect.height) * maxEyeMovement * 2));
+      
+      targetEyePos.current = { x: eyeX, y: eyeY };
+    };
+
+    const smoothAnimate = (currentTime) => {
+      // Throttle to 60fps
+      if (currentTime - lastTime < 16) {
+        animationFrameRef.current = requestAnimationFrame(smoothAnimate);
+        return;
       }
+      lastTime = currentTime;
+
+      // Smooth interpolation for head rotation
+      const lerpFactor = 0.1;
+      currentRotation.current.x += (targetRotation.current.x - currentRotation.current.x) * lerpFactor;
+      currentRotation.current.y += (targetRotation.current.y - currentRotation.current.y) * lerpFactor;
+      
+      // Smooth interpolation for eye position
+      currentEyePos.current.x += (targetEyePos.current.x - currentEyePos.current.x) * lerpFactor;
+      currentEyePos.current.y += (targetEyePos.current.y - currentEyePos.current.y) * lerpFactor;
+
+      setRotation({
+        x: currentRotation.current.x,
+        y: currentRotation.current.y
+      });
+      
+      setEyePosition({
+        x: currentEyePos.current.x,
+        y: currentEyePos.current.y
+      });
+
+      animationFrameRef.current = requestAnimationFrame(smoothAnimate);
     };
 
     window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    animationFrameRef.current = requestAnimationFrame(smoothAnimate);
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
+    };
   }, []);
 
   return (
