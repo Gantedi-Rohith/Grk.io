@@ -688,8 +688,8 @@ const Avatar3D = ({ expression = 'neutral', onHoverButton = null }) => {
         .mouth-glow {
           position: absolute;
           inset: -5px;
-          background: radial-gradient(ellipse, rgba(6, 182, 212, 0.4), transparent 70%);
-          filter: blur(10px);
+          background: radial-gradient(ellipse, rgba(6, 182, 212, 0.25), transparent 70%);
+          filter: blur(8px);
           animation: mouth-glow-pulse 2.5s ease-in-out infinite;
         }
 
