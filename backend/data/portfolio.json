@@ -18,25 +18,89 @@
     }
   },
   "stats": [
-    { "label": "UI/UX Designs", "value": 10 },
-    { "label": "Applications Developed", "value": 6 },
-    { "label": "Work Experience (Months)", "value": 52 },
-    { "label": "Awards", "value": 2 }
+    {
+      "label": "UI/UX Designs",
+      "value": 10
+    },
+    {
+      "label": "Applications Developed",
+      "value": 6
+    },
+    {
+      "label": "Work Experience (Months)",
+      "value": 52
+    },
+    {
+      "label": "Awards",
+      "value": 2
+    }
   ],
   "skills": [
-    { "name": "HTML", "level": 100, "category": "frontend" },
-    { "name": "CSS", "level": 80, "category": "frontend" },
-    { "name": "JavaScript", "level": 75, "category": "frontend" },
-    { "name": "TypeScript", "level": 80, "category": "frontend" },
-    { "name": "Ionic Angular", "level": 80, "category": "frontend" },
-    { "name": "React", "level": 75, "category": "frontend" },
-    { "name": "NestJS", "level": 60, "category": "backend" },
-    { "name": "Firebase", "level": 80, "category": "backend" },
-    { "name": "PHP", "level": 80, "category": "backend" },
-    { "name": "Git", "level": 80, "category": "tools" },
-    { "name": "Adobe XD & Figma", "level": 80, "category": "design" },
-    { "name": "Photoshop & Illustrator", "level": 55, "category": "design" },
-    { "name": "SignalR/WebSockets", "level": 80, "category": "backend" }
+    {
+      "name": "HTML",
+      "level": 100,
+      "category": "frontend"
+    },
+    {
+      "name": "CSS",
+      "level": 80,
+      "category": "frontend"
+    },
+    {
+      "name": "JavaScript",
+      "level": 75,
+      "category": "frontend"
+    },
+    {
+      "name": "TypeScript",
+      "level": 80,
+      "category": "frontend"
+    },
+    {
+      "name": "Ionic Angular",
+      "level": 80,
+      "category": "frontend"
+    },
+    {
+      "name": "React",
+      "level": 75,
+      "category": "frontend"
+    },
+    {
+      "name": "NestJS",
+      "level": 60,
+      "category": "backend"
+    },
+    {
+      "name": "Firebase",
+      "level": 80,
+      "category": "backend"
+    },
+    {
+      "name": "PHP",
+      "level": 80,
+      "category": "backend"
+    },
+    {
+      "name": "Git",
+      "level": 80,
+      "category": "tools"
+    },
+    {
+      "name": "Adobe XD & Figma",
+      "level": 80,
+      "category": "design"
+    },
+    {
+      "name": "Photoshop & Illustrator",
+      "level": 55,
+      "category": "design"
+    },
+    {
+      "name": "SignalR/WebSockets",
+      "level": 80,
+      "category": "backend"
+    }
   ],
   "experience": [
     {
@@ -93,7 +157,13 @@
       "id": 1,
       "name": "RM-EYE",
       "description": "Real-time monitoring application for transformers, cables, motors, and other assets with IoT sensors integration.",
-      "technologies": ["Angular", "SignalR", "MQTT", "TypeScript", "IoT"],
+      "technologies": [
+        "Angular",
+        "SignalR",
+        "MQTT",
+        "TypeScript",
+        "IoT"
+      ],
       "image": "https://grkcodes.in/assets/img/logoRM.png",
       "link": "#"
     },
@@ -101,7 +171,12 @@
       "id": 2,
       "name": "Aryabhatta 2.0",
       "description": "B2B EMI Collections App with Razorpay integration. Collected over 23 Lakh+ EMIs and 550+ Crores.",
-      "technologies": ["Ionic", "Angular", "Firebase", "Razorpay"],
+      "technologies": [
+        "Ionic",
+        "Angular",
+        "Firebase",
+        "Razorpay"
+      ],
       "image": "https://grkcodes.in/assets/img/Pragati.png",
       "link": "#"
     },
@@ -109,7 +184,12 @@
       "id": 3,
       "name": "Aryabhatta 3.0",
       "description": "Loan onboarding and disbursement application with facial liveness checks, OCR, and validations.",
-      "technologies": ["React", "OCR", "Facial Recognition", "TypeScript"],
+      "technologies": [
+        "React",
+        "OCR",
+        "Facial Recognition",
+        "TypeScript"
+      ],
       "image": "https://grkcodes.in/assets/img/LOS.png",
       "link": "#"
     },
@@ -117,7 +197,12 @@
       "id": 4,
       "name": "BASS by ITUS",
       "description": "B2B insurance brokering app for POSPs with integration of multiple insurance companies.",
-      "technologies": ["Ionic", "Angular", "Firebase", "CCAvenue"],
+      "technologies": [
+        "Ionic",
+        "Angular",
+        "Firebase",
+        "CCAvenue"
+      ],
       "image": "https://grkcodes.in/assets/img/Bass.JPG",
       "link": "https://play.google.com/store/apps/details?id=io.itus.bass&hl=en_US"
     },
@@ -125,7 +210,12 @@
       "id": 5,
       "name": "Kshema",
       "description": "Crop insurance application with Google Maps integration and Video KYC feature.",
-      "technologies": ["Ionic", "Angular", "Google Maps", "Firebase"],
+      "technologies": [
+        "Ionic",
+        "Angular",
+        "Google Maps",
+        "Firebase"
+      ],
       "image": "https://grkcodes.in/assets/img/Kshema.PNG",
       "link": "https://play.google.com/store/apps/details?id=app.iagri"
     },
@@ -133,7 +223,11 @@
       "id": 6,
       "name": "VoteLogic",
       "description": "Voting management application with secure authentication and real-time results.",
-      "technologies": ["Angular", "TypeScript", "Firebase"],
+      "technologies": [
+        "Angular",
+        "TypeScript",
+        "Firebase"
+      ],
       "image": "https://grkcodes.in/assets/img/VoteLogic.png",
       "link": "#"
     }
