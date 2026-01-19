@@ -36,39 +36,49 @@ const DynamicBackground = () => {
 
       update() {
         // Mouse interaction
-        const dx = mouse.x - this.x;
-        const dy = mouse.y - this.y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-        const forceDirectionX = dx / distance;
-        const forceDirectionY = dy / distance;
-        const maxDistance = mouse.radius;
-        const force = (maxDistance - distance) / maxDistance;
-        const directionX = forceDirectionX * force * this.density;
-        const directionY = forceDirectionY * force * this.density;
+        if (mouse.x !== null && mouse.y !== null) {
+          const dx = mouse.x - this.x;
+          const dy = mouse.y - this.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          
+          if (distance > 0) {
+            const forceDirectionX = dx / distance;
+            const forceDirectionY = dy / distance;
+            const maxDistance = mouse.radius;
+            const force = (maxDistance - distance) / maxDistance;
+            const directionX = forceDirectionX * force * this.density;
+            const directionY = forceDirectionY * force * this.density;
 
-        if (distance < mouse.radius) {
-          this.x -= directionX;
-          this.y -= directionY;
-        } else {
-          if (this.x !== this.baseX) {
-            const dx = this.x - this.baseX;
-            this.x -= dx / 20;
+            if (distance < mouse.radius) {
+              this.x -= directionX;
+              this.y -= directionY;
+            }
           }
-          if (this.y !== this.baseY) {
-            const dy = this.y - this.baseY;
-            this.y -= dy / 20;
-          }
+        }
+        
+        // Return to base position
+        if (this.x !== this.baseX) {
+          const dx = this.x - this.baseX;
+          this.x -= dx / 20;
+        }
+        if (this.y !== this.baseY) {
+          const dy = this.y - this.baseY;
+          this.y -= dy / 20;
         }
 
         // Regular movement
         this.baseX += this.speedX;
         this.baseY += this.speedY;
 
-        // Wrap around edges
+        // Wrap around edges with safety checks
         if (this.baseX > canvas.width) this.baseX = 0;
         if (this.baseX < 0) this.baseX = canvas.width;
         if (this.baseY > canvas.height) this.baseY = 0;
         if (this.baseY < 0) this.baseY = canvas.height;
+        
+        // Ensure values stay finite
+        if (!isFinite(this.x)) this.x = this.baseX;
+        if (!isFinite(this.y)) this.y = this.baseY;
       }
 
       draw() {
