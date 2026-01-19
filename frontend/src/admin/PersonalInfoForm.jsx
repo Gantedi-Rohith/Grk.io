@@ -1,15 +1,38 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
 import { Button } from '../components/ui/button';
-import { Save } from 'lucide-react';
+import { Save, Loader2 } from 'lucide-react';
 import { useToast } from '../hooks/use-toast';
 
 const PersonalInfoForm = () => {
-  const { portfolioData, updatePersonalInfo } = usePortfolio();
+  const { portfolioData, updatePersonalInfo, loading } = usePortfolio();
   const { toast } = useToast();
-  const [formData, setFormData] = useState(portfolioData.personalInfo);
+  const [formData, setFormData] = useState({
+    name: '',
+    title: '',
+    tagline: '',
+    email: '',
+    phone: '',
+    location: '',
+    birthday: '',
+    age: '',
+    degree: '',
+    bio: '',
+    resumeUrl: '',
+    social: { github: '', linkedin: '', twitter: '' }
+  });
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (portfolioData.personalInfo) {
+      setFormData({
+        ...portfolioData.personalInfo,
+        social: portfolioData.personalInfo.social || { github: '', linkedin: '', twitter: '' }
+      });
+    }
+  }, [portfolioData.personalInfo]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -26,6 +49,7 @@ const PersonalInfoForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSaving(true);
     try {
       await updatePersonalInfo(formData);
       toast({
@@ -38,20 +62,31 @@ const PersonalInfoForm = () => {
         description: "Failed to update profile. Please try again.",
         variant: "destructive"
       });
+    } finally {
+      setSaving(false);
     }
   };
 
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center py-12">
+        <Loader2 className="animate-spin text-cyan-400" size={32} />
+      </div>
+    );
+  }
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-6" data-testid="personal-info-form">
       <div className="grid md:grid-cols-2 gap-6">
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
           <Input
             name="name"
-            value={formData.name}
+            value={formData.name || ''}
             onChange={handleChange}
             className="bg-slate-700 border-slate-600 text-white"
             required
+            data-testid="personal-name-input"
           />
         </div>
 
@@ -59,10 +94,22 @@ const PersonalInfoForm = () => {
           <label className="block text-sm font-medium text-gray-300 mb-2">Title</label>
           <Input
             name="title"
-            value={formData.title}
+            value={formData.title || ''}
             onChange={handleChange}
             className="bg-slate-700 border-slate-600 text-white"
             required
+            data-testid="personal-title-input"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-300 mb-2">Tagline</label>
+          <Input
+            name="tagline"
+            value={formData.tagline || ''}
+            onChange={handleChange}
+            className="bg-slate-700 border-slate-600 text-white"
+            data-testid="personal-tagline-input"
           />
         </div>
 
@@ -71,10 +118,11 @@ const PersonalInfoForm = () => {
           <Input
             name="email"
             type="email"
-            value={formData.email}
+            value={formData.email || ''}
             onChange={handleChange}
             className="bg-slate-700 border-slate-600 text-white"
             required
+            data-testid="personal-email-input"
           />
         </div>
 
@@ -82,10 +130,11 @@ const PersonalInfoForm = () => {
           <label className="block text-sm font-medium text-gray-300 mb-2">Phone</label>
           <Input
             name="phone"
-            value={formData.phone}
+            value={formData.phone || ''}
             onChange={handleChange}
             className="bg-slate-700 border-slate-600 text-white"
             required
+            data-testid="personal-phone-input"
           />
         </div>
 
@@ -93,10 +142,11 @@ const PersonalInfoForm = () => {
           <label className="block text-sm font-medium text-gray-300 mb-2">Location</label>
           <Input
             name="location"
-            value={formData.location}
+            value={formData.location || ''}
             onChange={handleChange}
             className="bg-slate-700 border-slate-600 text-white"
             required
+            data-testid="personal-location-input"
           />
         </div>
 
@@ -104,7 +154,7 @@ const PersonalInfoForm = () => {
           <label className="block text-sm font-medium text-gray-300 mb-2">Birthday</label>
           <Input
             name="birthday"
-            value={formData.birthday}
+            value={formData.birthday || ''}
             onChange={handleChange}
             className="bg-slate-700 border-slate-600 text-white"
           />
@@ -115,7 +165,7 @@ const PersonalInfoForm = () => {
           <Input
             name="age"
             type="number"
-            value={formData.age}
+            value={formData.age || ''}
             onChange={handleChange}
             className="bg-slate-700 border-slate-600 text-white"
           />
@@ -125,7 +175,17 @@ const PersonalInfoForm = () => {
           <label className="block text-sm font-medium text-gray-300 mb-2">Degree</label>
           <Input
             name="degree"
-            value={formData.degree}
+            value={formData.degree || ''}
+            onChange={handleChange}
+            className="bg-slate-700 border-slate-600 text-white"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-300 mb-2">Resume URL</label>
+          <Input
+            name="resumeUrl"
+            value={formData.resumeUrl || ''}
             onChange={handleChange}
             className="bg-slate-700 border-slate-600 text-white"
           />
@@ -136,11 +196,12 @@ const PersonalInfoForm = () => {
         <label className="block text-sm font-medium text-gray-300 mb-2">Bio</label>
         <Textarea
           name="bio"
-          value={formData.bio}
+          value={formData.bio || ''}
           onChange={handleChange}
           rows={5}
           className="bg-slate-700 border-slate-600 text-white"
           required
+          data-testid="personal-bio-input"
         />
       </div>
 
@@ -149,7 +210,7 @@ const PersonalInfoForm = () => {
           <label className="block text-sm font-medium text-gray-300 mb-2">GitHub URL</label>
           <Input
             name="social.github"
-            value={formData.social.github}
+            value={formData.social?.github || ''}
             onChange={handleChange}
             className="bg-slate-700 border-slate-600 text-white"
           />
@@ -159,7 +220,7 @@ const PersonalInfoForm = () => {
           <label className="block text-sm font-medium text-gray-300 mb-2">LinkedIn URL</label>
           <Input
             name="social.linkedin"
-            value={formData.social.linkedin}
+            value={formData.social?.linkedin || ''}
             onChange={handleChange}
             className="bg-slate-700 border-slate-600 text-white"
           />
@@ -169,7 +230,7 @@ const PersonalInfoForm = () => {
           <label className="block text-sm font-medium text-gray-300 mb-2">Twitter URL</label>
           <Input
             name="social.twitter"
-            value={formData.social.twitter}
+            value={formData.social?.twitter || ''}
             onChange={handleChange}
             className="bg-slate-700 border-slate-600 text-white"
           />
@@ -178,10 +239,16 @@ const PersonalInfoForm = () => {
 
       <Button
         type="submit"
+        disabled={saving}
         className="bg-gradient-to-r from-cyan-400 to-teal-400 hover:from-cyan-500 hover:to-teal-500 text-black font-semibold"
+        data-testid="save-personal-info-btn"
       >
-        <Save size={18} className="mr-2" />
-        Save Changes
+        {saving ? (
+          <Loader2 className="animate-spin mr-2" size={18} />
+        ) : (
+          <Save size={18} className="mr-2" />
+        )}
+        {saving ? 'Saving...' : 'Save Changes'}
       </Button>
     </form>
   );
