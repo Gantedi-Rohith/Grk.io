@@ -9,6 +9,7 @@ const Hero = () => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
   const [typingSpeed, setTypingSpeed] = useState(150);
+  const [robotExpression, setRobotExpression] = useState('neutral');
 
   const titles = ['UI/UX Designer', 'Full Stack Developer', 'Web & App Developer'];
 
