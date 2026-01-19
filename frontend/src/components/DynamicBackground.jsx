@@ -184,6 +184,12 @@ const DynamicBackground = () => {
     }
 
     function animate() {
+      // Safety check for canvas
+      if (!canvas || canvas.width === 0 || canvas.height === 0) {
+        requestAnimationFrame(animate);
+        return;
+      }
+      
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
       // Draw floating shapes
