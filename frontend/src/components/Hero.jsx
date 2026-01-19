@@ -6,13 +6,32 @@ import { usePortfolio } from '../context/PortfolioContext';
 import Avatar3D from './Avatar3D';
 
 const Hero = () => {
+  const { portfolioData } = usePortfolio();
+  const personalInfo = portfolioData.personalInfo;
+  const navigate = useNavigate();
+  
   const [text, setText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
   const [typingSpeed, setTypingSpeed] = useState(150);
   const [robotExpression, setRobotExpression] = useState('neutral');
+  const [clickCount, setClickCount] = useState(0);
 
   const titles = ['UI/UX Designer', 'Full Stack Developer', 'Web & App Developer'];
+
+  const handleRobotClick = () => {
+    const newCount = clickCount + 1;
+    setClickCount(newCount);
+    
+    if (newCount === 5) {
+      navigate('/admin-login');
+      setClickCount(0);
+    } else if (newCount >= 3) {
+      // Show visual feedback
+      setRobotExpression('excited');
+      setTimeout(() => setRobotExpression('neutral'), 500);
+    }
+  };
 
   useEffect(() => {
     const handleTyping = () => {
