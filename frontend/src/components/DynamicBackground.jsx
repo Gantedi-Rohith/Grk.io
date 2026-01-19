@@ -72,6 +72,11 @@ const DynamicBackground = () => {
       }
 
       draw() {
+        // Safety check for valid values
+        if (!isFinite(this.x) || !isFinite(this.y) || !isFinite(this.size)) {
+          return;
+        }
+        
         ctx.fillStyle = this.color;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
