@@ -951,8 +951,11 @@ const Avatar3D = () => {
           }
         }
       `}</style>
+    </div>
+  );
+};
 
-        /* Head - Enhanced Glossy Design */
+export default Avatar3D;
         .avatar-head {
           position: absolute;
           top: 0;
