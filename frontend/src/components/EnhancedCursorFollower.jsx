@@ -72,16 +72,16 @@ const EnhancedCursorFollower = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       // Smooth cursor follow
-      cursorX += (mouseX - cursorX) * 0.15;
-      cursorY += (mouseY - cursorY) * 0.15;
-      glowX += (mouseX - glowX) * 0.08;
-      glowY += (mouseY - glowY) * 0.08;
+      dotX += (mouseX - dotX) * 0.2;
+      dotY += (mouseY - dotY) * 0.2;
+      outlineX += (mouseX - outlineX) * 0.1;
+      outlineY += (mouseY - outlineY) * 0.1;
 
-      if (cursor) {
-        cursor.style.transform = `translate(${cursorX}px, ${cursorY}px)`;
+      if (cursorDot) {
+        cursorDot.style.transform = `translate(${dotX}px, ${dotY}px)`;
       }
-      if (cursorGlow) {
-        cursorGlow.style.transform = `translate(${glowX}px, ${glowY}px)`;
+      if (cursorOutline) {
+        cursorOutline.style.transform = `translate(${outlineX}px, ${outlineY}px)`;
       }
 
       // Draw and update trails
