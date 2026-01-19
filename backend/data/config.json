@@ -1,0 +1,27 @@
+{
+  "theme": {
+    "accentColor": "cyan",
+    "darkMode": true
+  },
+  "siteSettings": {
+    "siteTitle": "Portfolio",
+    "siteDescription": "Personal Portfolio Website",
+    "favicon": "",
+    "ogImage": ""
+  },
+  "sectionVisibility": {
+    "about": true,
+    "skills": true,
+    "experience": true,
+    "projects": true,
+    "services": true,
+    "education": true,
+    "contact": true
+  },
+  "socialLinks": {
+    "github": "",
+    "linkedin": "",
+    "twitter": "",
+    "email": ""
+  }
+}
