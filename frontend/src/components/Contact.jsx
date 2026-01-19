@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, Github, Linkedin } from 'lucide-react';
-import { personalInfo } from '../data/mock';
+import { usePortfolio } from '../context/PortfolioContext';
 import { Card } from './ui/card';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
@@ -8,6 +8,8 @@ import { Button } from './ui/button';
 import { useToast } from '../hooks/use-toast';
 
 const Contact = () => {
+  const { portfolioData } = usePortfolio();
+  const personalInfo = portfolioData.personalInfo;
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: '',
