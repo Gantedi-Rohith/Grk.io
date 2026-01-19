@@ -634,49 +634,55 @@ const Avatar3D = ({ expression = 'neutral', onHoverButton = null }) => {
           transition: all 0.3s ease-out;
         }
 
-        /* Mouth expressions */
+        /* Mouth expressions - More pronounced */
         .mouth-neutral .mouth-strip {
-          transform: scaleX(1) scaleY(1);
+          transform: scaleX(0.95) scaleY(1);
         }
 
         .mouth-neutral .mouth-segment {
           height: 100%;
+          opacity: 0.9;
         }
 
         .mouth-smile .mouth-strip {
-          transform: scaleX(1.1);
+          transform: scaleX(1.15) scaleY(1.05);
         }
 
         .mouth-smile .mouth-segment-1,
         .mouth-smile .mouth-segment-5 {
-          height: 70%;
+          height: 50%;
           align-self: flex-end;
+          opacity: 1;
         }
 
         .mouth-smile .mouth-segment-2,
         .mouth-smile .mouth-segment-4 {
-          height: 90%;
+          height: 85%;
           align-self: flex-end;
+          opacity: 1;
         }
 
         .mouth-smile .mouth-segment-3 {
           height: 100%;
+          opacity: 1;
         }
 
         .mouth-gentle-smile .mouth-strip {
-          transform: scaleX(1.05);
+          transform: scaleX(1.08) scaleY(1.02);
         }
 
         .mouth-gentle-smile .mouth-segment-1,
         .mouth-gentle-smile .mouth-segment-5 {
-          height: 85%;
+          height: 75%;
           align-self: flex-end;
+          opacity: 1;
         }
 
         .mouth-gentle-smile .mouth-segment-2,
         .mouth-gentle-smile .mouth-segment-4 {
-          height: 95%;
+          height: 92%;
           align-self: flex-end;
+          opacity: 1;
         }
 
         .mouth-glow {
