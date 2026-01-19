@@ -63,73 +63,81 @@ const Hero = () => {
         />
       </div>
 
-      <div className="relative z-10 container mx-auto px-4 text-center">
-        <div className="max-w-4xl mx-auto space-y-6 animate-fade-in-up">
-          <div className="inline-block animate-bounce-slow">
-            <span className="inline-block px-4 py-2 bg-cyan-400/10 border border-cyan-400/30 rounded-full text-cyan-400 text-sm font-medium mb-4 backdrop-blur-sm">
-              Welcome to my portfolio
-            </span>
-          </div>
+      <div className="relative z-10 container mx-auto px-4">
+        <div className="grid md:grid-cols-2 gap-8 items-center max-w-7xl mx-auto">
+          {/* Left Side - Text Content */}
+          <div className="space-y-6 animate-fade-in-up text-center md:text-left">
+            <div className="inline-block animate-bounce-slow">
+              <span className="inline-block px-4 py-2 bg-cyan-400/10 border border-cyan-400/30 rounded-full text-cyan-400 text-sm font-medium mb-4 backdrop-blur-sm">
+                Welcome to my portfolio
+              </span>
+            </div>
 
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4 animate-slide-down">
-            Hi, I'm <span className="bg-gradient-to-r from-cyan-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent animate-gradient">
-              {personalInfo.name}
-            </span>
-          </h1>
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 animate-slide-down">
+              Hi, I'm <span className="bg-gradient-to-r from-cyan-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent animate-gradient">
+                {personalInfo.name}
+              </span>
+            </h1>
 
-          <div className="h-8 mb-2">
-            <p className="text-xl md:text-2xl text-gray-300">
-              <span className="text-cyan-400">{text}</span>
-              <span className="animate-blink">|</span>
+            <div className="h-8 mb-2">
+              <p className="text-xl md:text-2xl text-gray-300">
+                <span className="text-cyan-400">{text}</span>
+                <span className="animate-blink">|</span>
+              </p>
+            </div>
+
+            <p className="text-lg text-gray-400 max-w-2xl mx-auto md:mx-0 mb-8 animate-fade-in">
+              Crafting exceptional digital experiences through innovative design and robust development
             </p>
+
+            <div className="flex flex-wrap gap-4 justify-center md:justify-start mb-8 animate-fade-in-up">
+              <Button
+                size="lg"
+                className="bg-gradient-to-r from-cyan-400 to-teal-400 hover:from-cyan-500 hover:to-teal-500 text-black font-semibold transition-all duration-300 transform hover:scale-110 hover:shadow-2xl hover:shadow-cyan-400/50 animate-pulse-slow"
+                onClick={(e) => scrollToSection(e, '#projects')}
+              >
+                View My Work
+                <ArrowRight className="ml-2 animate-bounce-horizontal" size={20} />
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black transition-all duration-300 transform hover:scale-110 backdrop-blur-sm"
+                onClick={(e) => scrollToSection(e, '#contact')}
+              >
+                Get In Touch
+              </Button>
+            </div>
+
+            <div className="flex gap-4 justify-center md:justify-start animate-fade-in">
+              <a
+                href={personalInfo.social.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 bg-slate-800/50 backdrop-blur-sm hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
+              >
+                <Github size={24} />
+              </a>
+              <a
+                href={personalInfo.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 bg-slate-800/50 backdrop-blur-sm hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
+              >
+                <Linkedin size={24} />
+              </a>
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="p-3 bg-slate-800/50 backdrop-blur-sm hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
+              >
+                <Mail size={24} />
+              </a>
+            </div>
           </div>
 
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto mb-8 animate-fade-in">
-            Crafting exceptional digital experiences through innovative design and robust development
-          </p>
-
-          <div className="flex flex-wrap gap-4 justify-center mb-8 animate-fade-in-up">
-            <Button
-              size="lg"
-              className="bg-gradient-to-r from-cyan-400 to-teal-400 hover:from-cyan-500 hover:to-teal-500 text-black font-semibold transition-all duration-300 transform hover:scale-110 hover:shadow-2xl hover:shadow-cyan-400/50 animate-pulse-slow"
-              onClick={(e) => scrollToSection(e, '#projects')}
-            >
-              View My Work
-              <ArrowRight className="ml-2 animate-bounce-horizontal" size={20} />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black transition-all duration-300 transform hover:scale-110 backdrop-blur-sm"
-              onClick={(e) => scrollToSection(e, '#contact')}
-            >
-              Get In Touch
-            </Button>
-          </div>
-
-          <div className="flex gap-4 justify-center animate-fade-in">
-            <a
-              href={personalInfo.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 bg-slate-800/50 backdrop-blur-sm hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
-            >
-              <Github size={24} />
-            </a>
-            <a
-              href={personalInfo.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 bg-slate-800/50 backdrop-blur-sm hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
-            >
-              <Linkedin size={24} />
-            </a>
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="p-3 bg-slate-800/50 backdrop-blur-sm hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
-            >
-              <Mail size={24} />
-            </a>
+          {/* Right Side - 3D Avatar */}
+          <div className="flex justify-center items-center animate-fade-in">
+            <Avatar3D />
           </div>
         </div>
       </div>
