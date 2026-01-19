@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from './ui/button';
-import { personalInfo } from '../data/mock';
+import { usePortfolio } from '../context/PortfolioContext';
 import Avatar3D from './Avatar3D';
 
 const Hero = () => {
