@@ -1,8 +1,10 @@
 import React from 'react';
 import { Github, Linkedin, Mail, Heart } from 'lucide-react';
-import { personalInfo } from '../data/mock';
+import { usePortfolio } from '../context/PortfolioContext';
 
 const Footer = () => {
+  const { portfolioData } = usePortfolio();
+  const personalInfo = portfolioData.personalInfo;
   const currentYear = new Date().getFullYear();
 
   const scrollToSection = (e, href) => {
