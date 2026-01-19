@@ -1,6 +1,6 @@
 import React from 'react';
 import { Globe, Smartphone, Palette } from 'lucide-react';
-import { services } from '../data/mock';
+import { usePortfolio } from '../context/PortfolioContext';
 import { Card } from './ui/card';
 
 const iconMap = {
@@ -10,6 +10,8 @@ const iconMap = {
 };
 
 const Services = () => {
+  const { portfolioData } = usePortfolio();
+  const services = portfolioData.services;
   return (
     <section id="services" className="py-20 bg-gradient-to-b from-slate-900 to-black">
       <div className="container mx-auto px-4">
