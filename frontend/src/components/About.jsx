@@ -72,7 +72,7 @@ const About = () => {
           {/* Profile Image */}
           <div className="flex justify-center">
             <div className="relative group animate-float">
-              <div className="absolute -inset-1 bg-gradient-to-r from-cyan-400 to-teal-400 rounded-lg blur opacity-75 group-hover:opacity-100 transition duration-300 animate-pulse"></div>
+              <div className="absolute -inset-1 bg-gradient-to-r from-cyan-400 to-teal-400 rounded-lg blur opacity-60 group-hover:opacity-90 transition duration-500"></div>
               <div className="relative w-80 h-80 bg-slate-800 rounded-lg overflow-hidden transform group-hover:scale-105 transition-transform duration-500">
                 <img
                   src="https://grkcodes.in/assets/img/me.JPG"
