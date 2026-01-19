@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { skills } from '../data/mock';
+import { usePortfolio } from '../context/PortfolioContext';
 import { Card } from './ui/card';
 
 const Skills = () => {
+  const { portfolioData } = usePortfolio();
+  const skills = portfolioData.skills;
   const [inView, setInView] = useState(false);
   const sectionRef = useRef(null);
 
