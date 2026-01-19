@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { PortfolioProvider } from "./context/PortfolioContext";
+import { PortfolioProvider, usePortfolio } from "./context/PortfolioContext";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Header from "./components/Header";
@@ -13,6 +13,7 @@ import Projects from "./components/Projects";
 import Services from "./components/Services";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import Education from "./components/Education";
 import AdminLogin from "./pages/AdminLogin";
 import AdminPanel from "./pages/AdminPanel";
 import DynamicBackground from "./components/DynamicBackground";
@@ -20,17 +21,25 @@ import EnhancedCursorFollower from "./components/EnhancedCursorFollower";
 import { Toaster } from "./components/ui/toaster";
 
 const Home = () => {
+  const { portfolioData } = usePortfolio();
+  const visibility = portfolioData?.personalInfo?.sectionVisibility || {
+    about: true,
+    skills: true,
+    experience: true,
+    projects: true,
+    services: true,
+    education: true,
+    contact: true
+  };
+
   useEffect(() => {
-    // Set document title and meta tags for SEO
     document.title = "Rohith Gantedi | UI/UX Designer & Full Stack Developer";
     
-    // Meta description
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
       metaDescription.setAttribute('content', 'Rohith Gantedi - Experienced Full Stack Developer and UI/UX Designer specializing in web and mobile application development with expertise in Angular, React, Ionic, and modern web technologies.');
     }
     
-    // Meta keywords
     const metaKeywords = document.querySelector('meta[name="keywords"]');
     if (metaKeywords) {
       metaKeywords.setAttribute('content', 'Full Stack Developer, UI/UX Designer, Web Developer, Mobile App Developer, Angular, React, Ionic, TypeScript, JavaScript, Hyderabad');
@@ -44,12 +53,13 @@ const Home = () => {
       <div className="relative z-10">
         <Header />
         <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Services />
-        <Contact />
+        {visibility.about && <About />}
+        {visibility.skills && <Skills />}
+        {visibility.experience && <Experience />}
+        {visibility.projects && <Projects />}
+        {visibility.services && <Services />}
+        {visibility.education && <Education />}
+        {visibility.contact && <Contact />}
         <Footer />
       </div>
       <Toaster />
