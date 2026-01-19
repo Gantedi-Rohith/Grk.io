@@ -86,21 +86,56 @@ const Avatar3D = () => {
   }, []);
 
   return (
-    <div className="avatar-container" style={{ perspective: '1500px' }}>
+    <div className="avatar-container" style={{ perspective: '2000px' }}>
       <div
         ref={avatarRef}
         className="avatar-3d"
         style={{
           transform: `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)`,
-          transition: 'transform 0.2s ease-out'
         }}
       >
-        {/* Head - Enhanced Glossy Robotic Design */}
-        <div className="avatar-head">
-          <div className="head-front-face">
+        {/* Head - Enhanced with Face Structure */}
+        <div 
+          ref={headRef}
+          className="avatar-head"
+        >
+          {/* Face plate */}
+          <div className="face-plate">
+            <div className="face-contour-left"></div>
+            <div className="face-contour-right"></div>
+            
+            {/* Eye sockets */}
+            <div className="eye-socket eye-socket-left">
+              <div 
+                ref={leftEyeRef}
+                className="eye eye-left"
+                style={{
+                  transform: `translate(${eyePosition.x}px, ${eyePosition.y}px)`
+                }}
+              >
+                <div className="eye-pupil"></div>
+                <div className="eye-glow"></div>
+              </div>
+            </div>
+            
+            <div className="eye-socket eye-socket-right">
+              <div 
+                ref={rightEyeRef}
+                className="eye eye-right"
+                style={{
+                  transform: `translate(${eyePosition.x}px, ${eyePosition.y}px)`
+                }}
+              >
+                <div className="eye-pupil"></div>
+                <div className="eye-glow"></div>
+              </div>
+            </div>
+
+            {/* Visor strip below eyes */}
             <div className="visor-strip"></div>
             <div className="visor-glow-effect"></div>
           </div>
+          
           <div className="head-shine"></div>
           <div className="head-reflection"></div>
         </div>
