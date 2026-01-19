@@ -17,8 +17,8 @@ const DynamicBackground = () => {
     resizeCanvas();
 
     const particles = [];
-    const particleCount = 100;
-    const connectionDistance = 120;
+    const particleCount = 150;
+    const connectionDistance = 150;
     let mouse = { x: null, y: null, radius: 200 };
 
     class Particle {
