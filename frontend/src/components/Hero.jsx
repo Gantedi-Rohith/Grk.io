@@ -162,7 +162,7 @@ const Hero = () => {
 
           {/* Right Side - 3D Avatar */}
           <div className="flex justify-center items-center animate-fade-in">
-            <Avatar3D expression={robotExpression} />
+            <Avatar3D expression={robotExpression} onRobotClick={handleRobotClick} />
           </div>
         </div>
       </div>
