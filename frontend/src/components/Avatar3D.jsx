@@ -1,18 +1,81 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-const Avatar3D = () => {
+const Avatar3D = ({ expression = 'neutral', onHoverButton = null }) => {
   const avatarRef = useRef(null);
   const leftEyeRef = useRef(null);
   const rightEyeRef = useRef(null);
   const headRef = useRef(null);
+  const mouthRef = useRef(null);
+  const leftEyebrowRef = useRef(null);
+  const rightEyebrowRef = useRef(null);
   const animationFrameRef = useRef(null);
   
   const [rotation, setRotation] = useState({ x: 0, y: 0 });
   const [eyePosition, setEyePosition] = useState({ x: 0, y: 0 });
+  const [isBlinking, setIsBlinking] = useState(false);
+  const [microMovement, setMicroMovement] = useState({ x: 0, y: 0 });
+  const [eyeScale, setEyeScale] = useState(1);
+  const [mouthState, setMouthState] = useState('neutral');
+  const [eyebrowAngle, setEyebrowAngle] = useState(0);
+  
   const targetRotation = useRef({ x: 0, y: 0 });
   const currentRotation = useRef({ x: 0, y: 0 });
   const targetEyePos = useRef({ x: 0, y: 0 });
   const currentEyePos = useRef({ x: 0, y: 0 });
+  const lastMousePos = useRef({ x: 0, y: 0, time: Date.now() });
+  const cursorSpeed = useRef(0);
+
+  // Blink animation
+  useEffect(() => {
+    const blinkInterval = setInterval(() => {
+      if (Math.random() > 0.3) { // 70% chance to blink
+        setIsBlinking(true);
+        setTimeout(() => setIsBlinking(false), 150);
+      }
+    }, 3000 + Math.random() * 2000); // Random interval between 3-5 seconds
+
+    return () => clearInterval(blinkInterval);
+  }, []);
+
+  // Micro movements when idle
+  useEffect(() => {
+    const microMoveInterval = setInterval(() => {
+      const moveX = (Math.random() - 0.5) * 2;
+      const moveY = (Math.random() - 0.5) * 2;
+      setMicroMovement({ x: moveX, y: moveY });
+      
+      setTimeout(() => {
+        setMicroMovement({ x: 0, y: 0 });
+      }, 1000);
+    }, 5000 + Math.random() * 3000);
+
+    return () => clearInterval(microMoveInterval);
+  }, []);
+
+  // Expression states based on props
+  useEffect(() => {
+    switch(expression) {
+      case 'excited':
+        setEyeScale(1.15);
+        setMouthState('smile');
+        setEyebrowAngle(-5);
+        break;
+      case 'friendly':
+        setEyeScale(1.05);
+        setMouthState('gentle-smile');
+        setEyebrowAngle(-2);
+        break;
+      case 'thinking':
+        setEyeScale(0.95);
+        setMouthState('neutral');
+        setEyebrowAngle(3);
+        break;
+      default:
+        setEyeScale(1);
+        setMouthState('neutral');
+        setEyebrowAngle(0);
+    }
+  }, [expression]);
 
   useEffect(() => {
     let lastTime = 0;
@@ -24,13 +87,24 @@ const Avatar3D = () => {
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
       
+      // Calculate cursor speed
+      const currentTime = Date.now();
+      const timeDelta = currentTime - lastMousePos.current.time;
+      if (timeDelta > 0) {
+        const distance = Math.sqrt(
+          Math.pow(e.clientX - lastMousePos.current.x, 2) +
+          Math.pow(e.clientY - lastMousePos.current.y, 2)
+        );
+        cursorSpeed.current = distance / timeDelta;
+      }
+      lastMousePos.current = { x: e.clientX, y: e.clientY, time: currentTime };
+      
       // Calculate angles with limits for natural movement
       const deltaX = e.clientX - centerX;
       const deltaY = e.clientY - centerY;
-      const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
       
-      // Head rotation (limited to ±15 degrees)
-      const maxRotation = 15;
+      // Head rotation (limited to ±12 degrees for more subtle movement)
+      const maxRotation = 12;
       const rotateY = Math.max(-maxRotation, Math.min(maxRotation, (deltaX / (rect.width / 2)) * maxRotation));
       const rotateX = Math.max(-maxRotation, Math.min(maxRotation, (deltaY / (rect.height / 2)) * -maxRotation));
       
@@ -53,7 +127,7 @@ const Avatar3D = () => {
       lastTime = currentTime;
 
       // Smooth interpolation for head rotation
-      const lerpFactor = 0.1;
+      const lerpFactor = 0.08; // Slower for more realistic movement
       currentRotation.current.x += (targetRotation.current.x - currentRotation.current.x) * lerpFactor;
       currentRotation.current.y += (targetRotation.current.y - currentRotation.current.y) * lerpFactor;
       
