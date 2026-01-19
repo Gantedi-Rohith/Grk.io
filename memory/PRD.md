@@ -26,13 +26,17 @@ An animated personal portfolio website for a Full Stack Developer (Rohith Ganted
 - [x] Secret access: 5 clicks on robot avatar
 - [x] Login page with backend authentication
 - [x] Profile management with all fields
-- [x] Skills CRUD (Add, Edit, Delete)
+- [x] Skills CRUD (Add, Edit, Delete) with loading/saving states
 - [x] Experience CRUD with responsibilities list
 - [x] Projects CRUD with technologies list
 - [x] Services CRUD with icon selection
 - [x] Education CRUD
 - [x] Password change functionality
 - [x] Data persistence via backend API to JSON files
+- [x] **Smooth animations and transitions**
+- [x] **Loading spinners during operations**
+- [x] **Success/error toast messages**
+- [x] **Visual feedback on save ("Saved!" button state)**
 
 ### API Endpoints (Implemented ✅)
 - `GET /api/health` - Health check
@@ -60,7 +64,7 @@ An animated personal portfolio website for a Full Stack Developer (Rohith Ganted
 ├── frontend/
 │   ├── src/
 │   │   ├── components/     # React components
-│   │   ├── admin/          # Admin CRUD managers
+│   │   ├── admin/          # Admin CRUD managers (animated)
 │   │   ├── context/        # Auth & Portfolio contexts
 │   │   ├── services/       # API service layer
 │   │   └── pages/          # Admin pages
