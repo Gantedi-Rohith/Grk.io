@@ -28,11 +28,11 @@ const Avatar3D = ({ expression = 'neutral', onHoverButton = null }) => {
   // Blink animation
   useEffect(() => {
     const blinkInterval = setInterval(() => {
-      if (Math.random() > 0.3) { // 70% chance to blink
+      if (Math.random() > 0.4) { // 60% chance to blink
         setIsBlinking(true);
-        setTimeout(() => setIsBlinking(false), 150);
+        setTimeout(() => setIsBlinking(false), 120); // Faster blink
       }
-    }, 3000 + Math.random() * 2000); // Random interval between 3-5 seconds
+    }, 3500 + Math.random() * 2000); // Random interval between 3.5-5.5 seconds
 
     return () => clearInterval(blinkInterval);
   }, []);
