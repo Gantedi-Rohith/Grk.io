@@ -155,10 +155,10 @@ const EnhancedCursorFollower = () => {
           />
           {/* Inner dot */}
           <div
-            className="absolute top-1/2 left-1/2 w-2 h-2 bg-cyan-400 rounded-full"
+            className="absolute top-1/2 left-1/2 w-1.5 h-1.5 bg-cyan-400 rounded-full"
             style={{
               transform: 'translate(-50%, -50%)',
-              boxShadow: '0 0 20px rgba(6, 182, 212, 0.8), 0 0 40px rgba(6, 182, 212, 0.4)'
+              boxShadow: '0 0 15px rgba(6, 182, 212, 0.9), 0 0 30px rgba(6, 182, 212, 0.5)'
             }}
           />
         </div>
