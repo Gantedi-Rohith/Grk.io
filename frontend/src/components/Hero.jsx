@@ -84,43 +84,43 @@ const Hero = () => {
         />
       </div>
 
-      <div className="relative z-10 container mx-auto px-4">
-        <div className="grid md:grid-cols-2 gap-8 items-center max-w-7xl mx-auto">
+      <div className="relative z-10 container mx-auto px-4 sm:px-6">
+        <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-center max-w-7xl mx-auto pt-20 md:pt-0">
           {/* Left Side - Text Content */}
-          <div className="space-y-6 animate-fade-in-up text-center md:text-left">
+          <div className="space-y-4 md:space-y-6 animate-fade-in-up text-center md:text-left order-2 md:order-1">
             <div className="inline-block animate-bounce-slow">
-              <span className="inline-block px-4 py-2 bg-cyan-400/10 border border-cyan-400/30 rounded-full text-cyan-400 text-sm font-medium mb-4 backdrop-blur-sm">
+              <span className="inline-block px-3 py-1.5 sm:px-4 sm:py-2 bg-cyan-400/10 border border-cyan-400/30 rounded-full text-cyan-400 text-xs sm:text-sm font-medium mb-2 md:mb-4 backdrop-blur-sm">
                 Welcome to my portfolio
               </span>
             </div>
 
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 animate-slide-down">
-              Hi, I'm <span className="bg-gradient-to-r from-cyan-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent animate-gradient">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-2 md:mb-4 animate-slide-down leading-tight">
+              Hi, I'm <br className="sm:hidden" /><span className="bg-gradient-to-r from-cyan-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent animate-gradient">
                 {personalInfo.name}
               </span>
             </h1>
 
-            <div className="h-8 mb-2">
-              <p className="text-xl md:text-2xl text-gray-300">
+            <div className="h-7 sm:h-8 mb-2">
+              <p className="text-lg sm:text-xl md:text-2xl text-gray-300">
                 <span className="text-cyan-400">{text}</span>
                 <span className="animate-blink">|</span>
               </p>
             </div>
 
-            <p className="text-lg text-gray-400 max-w-2xl mx-auto md:mx-0 mb-8 animate-fade-in">
+            <p className="text-sm sm:text-base md:text-lg text-gray-400 max-w-2xl mx-auto md:mx-0 mb-6 md:mb-8 animate-fade-in px-2 sm:px-0">
               Crafting exceptional digital experiences through innovative design and robust development
             </p>
 
-            <div className="flex flex-wrap gap-4 justify-center md:justify-start mb-8 animate-fade-in-up">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center md:justify-start mb-6 md:mb-8 animate-fade-in-up px-4 sm:px-0">
               <Button
                 size="lg"
-                className="group relative bg-gradient-to-r from-cyan-400 to-teal-400 hover:from-cyan-300 hover:to-teal-300 text-black font-semibold transition-all duration-500 transform hover:scale-110 hover:shadow-2xl hover:shadow-cyan-400/60 overflow-hidden"
+                className="group relative bg-gradient-to-r from-cyan-400 to-teal-400 hover:from-cyan-300 hover:to-teal-300 text-black font-semibold transition-all duration-500 transform hover:scale-105 md:hover:scale-110 hover:shadow-2xl hover:shadow-cyan-400/60 overflow-hidden w-full sm:w-auto"
                 onClick={(e) => scrollToSection(e, '#projects')}
                 onMouseEnter={() => setRobotExpression('excited')}
                 onMouseLeave={() => setRobotExpression('neutral')}
                 data-testid="view-my-work-btn"
               >
-                <span className="relative z-10 flex items-center">
+                <span className="relative z-10 flex items-center justify-center">
                   View My Work
                   <ArrowRight className="ml-2 transition-transform duration-300 group-hover:translate-x-1" size={20} />
                 </span>
@@ -129,7 +129,7 @@ const Hero = () => {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black transition-all duration-300 transform hover:scale-110 backdrop-blur-sm hover:shadow-lg hover:shadow-cyan-400/30"
+                className="border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black transition-all duration-300 transform hover:scale-105 md:hover:scale-110 backdrop-blur-sm hover:shadow-lg hover:shadow-cyan-400/30 w-full sm:w-auto"
                 onClick={(e) => scrollToSection(e, '#contact')}
                 onMouseEnter={() => setRobotExpression('friendly')}
                 onMouseLeave={() => setRobotExpression('neutral')}
@@ -139,35 +139,36 @@ const Hero = () => {
               </Button>
             </div>
 
-            <div className="flex gap-4 justify-center md:justify-start animate-fade-in">
+            <div className="flex gap-3 sm:gap-4 justify-center md:justify-start animate-fade-in">
               <a
                 href={personalInfo?.social?.github || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 bg-slate-800/50 backdrop-blur-sm hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
+                className="p-2.5 sm:p-3 bg-slate-800/50 backdrop-blur-sm hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-110 md:hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
               >
-                <Github size={24} />
+                <Github size={20} className="sm:w-6 sm:h-6" />
               </a>
               <a
                 href={personalInfo?.social?.linkedin || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 bg-slate-800/50 backdrop-blur-sm hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
+                className="p-2.5 sm:p-3 bg-slate-800/50 backdrop-blur-sm hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-110 md:hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
               >
-                <Linkedin size={24} />
+                <Linkedin size={20} className="sm:w-6 sm:h-6" />
               </a>
               <a
                 href={`mailto:${personalInfo?.email || ''}`}
-                className="p-3 bg-slate-800/50 backdrop-blur-sm hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
+                className="p-2.5 sm:p-3 bg-slate-800/50 backdrop-blur-sm hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-110 md:hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
               >
-                <Mail size={24} />
+                <Mail size={20} className="sm:w-6 sm:h-6" />
               </a>
             </div>
           </div>
 
           {/* Right Side - 3D Avatar */}
-          <div className="flex justify-center items-center animate-fade-in">
-            <Avatar3D expression={robotExpression} onRobotClick={handleRobotClick} />
+          <div className="flex justify-center items-center animate-fade-in order-1 md:order-2 mb-4 md:mb-0">
+            <div className="w-64 sm:w-72 md:w-full max-w-md">
+              <Avatar3D expression={robotExpression} onRobotClick={handleRobotClick} />
           </div>
         </div>
       </div>
