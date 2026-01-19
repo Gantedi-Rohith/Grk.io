@@ -25,58 +25,108 @@ const Avatar3D = () => {
   }, []);
 
   return (
-    <div className="avatar-container" style={{ perspective: '1000px' }}>
+    <div className="avatar-container" style={{ perspective: '1500px' }}>
       <div
         ref={avatarRef}
         className="avatar-3d"
         style={{
           transform: `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)`,
-          transition: 'transform 0.1s ease-out'
+          transition: 'transform 0.2s ease-out'
         }}
       >
-        {/* Head */}
+        {/* Head - Enhanced Glossy Robotic Design */}
         <div className="avatar-head">
-          <div className="avatar-visor"></div>
-          <div className="avatar-visor-glow"></div>
+          <div className="head-front-face">
+            <div className="visor-strip"></div>
+            <div className="visor-glow-effect"></div>
+          </div>
+          <div className="head-shine"></div>
+          <div className="head-reflection"></div>
+        </div>
+
+        {/* Neck Joint */}
+        <div className="avatar-neck">
+          <div className="neck-joint-ring"></div>
         </div>
 
         {/* Torso */}
         <div className="avatar-torso">
-          <div className="avatar-chest-plate"></div>
-          <div className="avatar-core-light"></div>
+          <div className="torso-panel-left"></div>
+          <div className="torso-panel-right"></div>
+          <div className="avatar-chest-plate">
+            <div className="chest-lines"></div>
+          </div>
+          <div className="avatar-core-light">
+            <div className="core-inner"></div>
+          </div>
         </div>
 
         {/* Left Shoulder */}
         <div className="avatar-shoulder avatar-shoulder-left">
-          <div className="avatar-joint"></div>
+          <div className="shoulder-cap"></div>
+          <div className="avatar-joint">
+            <div className="joint-ring"></div>
+          </div>
         </div>
 
         {/* Right Shoulder */}
         <div className="avatar-shoulder avatar-shoulder-right">
-          <div className="avatar-joint"></div>
+          <div className="shoulder-cap"></div>
+          <div className="avatar-joint">
+            <div className="joint-ring"></div>
+          </div>
         </div>
 
         {/* Left Arm */}
         <div className="avatar-arm avatar-arm-left">
-          <div className="avatar-elbow-joint"></div>
+          <div className="arm-segment-upper"></div>
+          <div className="avatar-elbow-joint">
+            <div className="joint-glow"></div>
+          </div>
+          <div className="arm-segment-lower"></div>
         </div>
 
         {/* Right Arm */}
         <div className="avatar-arm avatar-arm-right">
-          <div className="avatar-elbow-joint"></div>
+          <div className="arm-segment-upper"></div>
+          <div className="avatar-elbow-joint">
+            <div className="joint-glow"></div>
+          </div>
+          <div className="arm-segment-lower"></div>
+        </div>
+
+        {/* Hip Section */}
+        <div className="avatar-hips">
+          <div className="hip-plate"></div>
         </div>
 
         {/* Legs Container */}
         <div className="avatar-legs">
           {/* Left Leg */}
           <div className="avatar-leg avatar-leg-left">
-            <div className="avatar-knee-joint"></div>
+            <div className="leg-segment-upper"></div>
+            <div className="avatar-knee-joint">
+              <div className="joint-glow"></div>
+            </div>
+            <div className="leg-segment-lower"></div>
           </div>
           
           {/* Right Leg */}
           <div className="avatar-leg avatar-leg-right">
-            <div className="avatar-knee-joint"></div>
+            <div className="leg-segment-upper"></div>
+            <div className="avatar-knee-joint">
+              <div className="joint-glow"></div>
+            </div>
+            <div className="leg-segment-lower"></div>
           </div>
+        </div>
+
+        {/* Energy Particles */}
+        <div className="energy-particles">
+          <div className="particle particle-1"></div>
+          <div className="particle particle-2"></div>
+          <div className="particle particle-3"></div>
+          <div className="particle particle-4"></div>
         </div>
       </div>
 
