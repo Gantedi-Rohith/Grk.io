@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-const Avatar3D = ({ expression = 'neutral', onHoverButton = null }) => {
+const Avatar3D = ({ expression = 'neutral', onHoverButton = null, onRobotClick = null }) => {
   const avatarRef = useRef(null);
   const leftEyeRef = useRef(null);
   const rightEyeRef = useRef(null);
