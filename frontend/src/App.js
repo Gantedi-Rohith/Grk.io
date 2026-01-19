@@ -34,8 +34,8 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-slate-900 to-black relative">
-      <InteractiveBackground />
-      <CursorFollower />
+      <DynamicBackground />
+      <EnhancedCursorFollower />
       <div className="relative z-10">
         <Header />
         <Hero />
