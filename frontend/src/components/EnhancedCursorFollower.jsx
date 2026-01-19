@@ -44,6 +44,11 @@ const EnhancedCursorFollower = () => {
       }
 
       draw() {
+        // Safety check for valid values
+        if (!isFinite(this.x) || !isFinite(this.y) || !isFinite(this.size) || !isFinite(this.life)) {
+          return;
+        }
+        
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size * this.life, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(6, 182, 212, ${this.life * 0.7})`;
