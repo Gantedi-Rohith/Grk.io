@@ -167,7 +167,9 @@ const Avatar3D = ({ expression = 'neutral', onHoverButton = null, onRobotClick =
         className="avatar-3d"
         style={{
           transform: `rotateX(${rotation.x + microMovement.y}deg) rotateY(${rotation.y + microMovement.x}deg)`,
+          cursor: 'pointer'
         }}
+        onClick={onRobotClick}
       >
         {/* Head - Enhanced with Face Structure and Depth */}
         <div 
