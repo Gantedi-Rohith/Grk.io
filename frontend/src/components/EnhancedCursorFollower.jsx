@@ -1,14 +1,13 @@
 import React, { useEffect, useRef } from 'react';
 
 const EnhancedCursorFollower = () => {
-  const cursorRef = useRef(null);
-  const cursorGlowRef = useRef(null);
-  const trailRef = useRef([]);
+  const cursorDotRef = useRef(null);
+  const cursorOutlineRef = useRef(null);
   const canvasRef = useRef(null);
 
   useEffect(() => {
-    const cursor = cursorRef.current;
-    const cursorGlow = cursorGlowRef.current;
+    const cursorDot = cursorDotRef.current;
+    const cursorOutline = cursorOutlineRef.current;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -18,33 +17,40 @@ const EnhancedCursorFollower = () => {
 
     let mouseX = 0;
     let mouseY = 0;
-    let cursorX = 0;
-    let cursorY = 0;
-    let glowX = 0;
-    let glowY = 0;
+    let dotX = 0;
+    let dotY = 0;
+    let outlineX = 0;
+    let outlineY = 0;
 
     // Trail particles
     const trails = [];
-    const maxTrails = 20;
+    const maxTrails = 15;
 
     class Trail {
       constructor(x, y) {
         this.x = x;
         this.y = y;
-        this.size = Math.random() * 3 + 2;
+        this.size = Math.random() * 4 + 2;
         this.life = 1;
-        this.decay = 0.05;
+        this.decay = 0.03;
+        this.vx = (Math.random() - 0.5) * 0.5;
+        this.vy = (Math.random() - 0.5) * 0.5;
       }
 
       update() {
         this.life -= this.decay;
+        this.x += this.vx;
+        this.y += this.vy;
       }
 
       draw() {
         ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(6, 182, 212, ${this.life * 0.6})`;
+        ctx.arc(this.x, this.y, this.size * this.life, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(6, 182, 212, ${this.life * 0.7})`;
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = 'rgba(6, 182, 212, 0.8)';
         ctx.fill();
+        ctx.shadowBlur = 0;
       }
     }
 
@@ -52,10 +58,12 @@ const EnhancedCursorFollower = () => {
       mouseX = e.clientX;
       mouseY = e.clientY;
 
-      // Add trail particle
-      trails.push(new Trail(mouseX, mouseY));
-      if (trails.length > maxTrails) {
-        trails.shift();
+      // Add trail particle occasionally
+      if (Math.random() > 0.7) {
+        trails.push(new Trail(mouseX, mouseY));
+        if (trails.length > maxTrails) {
+          trails.shift();
+        }
       }
     };
 
