@@ -18,33 +18,38 @@ An animated personal portfolio website for a Full Stack Developer (Rohith Ganted
 - [x] Typing animation for titles
 - [x] Responsive navigation
 - [x] Sections: Hero, About, Skills, Experience, Projects, Services, Education, Contact
-- [x] Social links integration
+- [x] Social links integration (GitHub, LinkedIn, Twitter, Email)
 - [x] Polished hover animations on "View My Work" button (shimmer effect)
 - [x] Cursor trail effect (circle removed per user request)
+- [x] **Section visibility controlled from admin panel**
 
-### Admin Panel (Implemented ✅)
+### Admin Panel (Redesigned ✅)
+- [x] **Modern sidebar navigation layout**
+- [x] **Animated blob backgrounds**
+- [x] **Collapsible sidebar with smooth animations**
+- [x] **Mobile-responsive design**
 - [x] Secret access: 5 clicks on robot avatar
 - [x] Login page with backend authentication
 - [x] Profile management with all fields
-- [x] Skills CRUD (Add, Edit, Delete) with loading/saving states
+- [x] Skills CRUD with gradient progress bars
 - [x] Experience CRUD with responsibilities list
 - [x] Projects CRUD with technologies list
 - [x] Services CRUD with icon selection
 - [x] Education CRUD
-- [x] Password change functionality
+- [x] **Settings Panel with:**
+  - Social Links management (GitHub, LinkedIn, Twitter, Email)
+  - Section Visibility toggles (show/hide any section)
+  - Password change functionality
 - [x] Data persistence via backend API to JSON files
-- [x] **Smooth animations and transitions**
-- [x] **Loading spinners during operations**
-- [x] **Success/error toast messages**
-- [x] **Visual feedback on save ("Saved!" button state)**
+- [x] Loading spinners and success states
+- [x] Toast notifications for all operations
 
 ### API Endpoints (Implemented ✅)
 - `GET /api/health` - Health check
 - `POST /api/auth/login` - Admin login
 - `POST /api/auth/change-password` - Change password
 - `GET /api/portfolio` - Get all portfolio data
-- `PUT /api/portfolio/personal-info` - Update personal info
-- `PUT /api/portfolio/stats` - Update stats
+- `PUT /api/portfolio/personal-info` - Update personal info (includes visibility settings)
 - CRUD for: `/api/portfolio/skills`, `/api/portfolio/experience`, `/api/portfolio/projects`, `/api/portfolio/services`, `/api/portfolio/education`
 
 ## Credentials
@@ -58,23 +63,18 @@ An animated personal portfolio website for a Full Stack Developer (Rohith Ganted
 ├── backend/
 │   ├── server.py          # FastAPI backend
 │   ├── data/
-│   │   ├── portfolio.json  # Portfolio content
+│   │   ├── portfolio.json  # Portfolio content + visibility settings
 │   │   └── credentials.json # Admin credentials (hashed)
-│   └── tests/              # pytest test files
 ├── frontend/
 │   ├── src/
-│   │   ├── components/     # React components
-│   │   ├── admin/          # Admin CRUD managers (animated)
+│   │   ├── components/     # React components including Education
+│   │   ├── admin/          # Admin CRUD managers + SettingsPanel
 │   │   ├── context/        # Auth & Portfolio contexts
 │   │   ├── services/       # API service layer
-│   │   └── pages/          # Admin pages
+│   │   └── pages/          # AdminPanel with sidebar layout
 │   └── package.json
 └── test_reports/           # Test results
 ```
-
-## Test Status
-- Backend: 27/27 tests passing
-- Frontend: All major flows tested and working
 
 ## Last Updated
 January 19, 2025
