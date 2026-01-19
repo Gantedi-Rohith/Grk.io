@@ -127,13 +127,14 @@ const Avatar3D = ({ expression = 'neutral', onHoverButton = null }) => {
       lastTime = currentTime;
 
       // Smooth interpolation for head rotation
-      const lerpFactor = 0.08; // Slower for more realistic movement
+      const lerpFactor = 0.12; // Slightly faster for more responsive feel
       currentRotation.current.x += (targetRotation.current.x - currentRotation.current.x) * lerpFactor;
       currentRotation.current.y += (targetRotation.current.y - currentRotation.current.y) * lerpFactor;
       
-      // Smooth interpolation for eye position
-      currentEyePos.current.x += (targetEyePos.current.x - currentEyePos.current.x) * lerpFactor;
-      currentEyePos.current.y += (targetEyePos.current.y - currentEyePos.current.y) * lerpFactor;
+      // Smooth interpolation for eye position with faster response
+      const eyeLerpFactor = 0.18;
+      currentEyePos.current.x += (targetEyePos.current.x - currentEyePos.current.x) * eyeLerpFactor;
+      currentEyePos.current.y += (targetEyePos.current.y - currentEyePos.current.y) * eyeLerpFactor;
 
       setRotation({
         x: currentRotation.current.x,
