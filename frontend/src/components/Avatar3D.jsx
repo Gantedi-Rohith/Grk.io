@@ -591,9 +591,9 @@ const Avatar3D = ({ expression = 'neutral', onHoverButton = null }) => {
           left: -10px;
           width: 40px;
           height: 40px;
-          background: radial-gradient(circle, rgba(6, 182, 212, 0.6), transparent 70%);
+          background: radial-gradient(circle, rgba(6, 182, 212, 0.35), transparent 70%);
           border-radius: 50%;
-          filter: blur(12px);
+          filter: blur(10px);
           animation: eye-glow-pulse 2s ease-in-out infinite;
         }
 
