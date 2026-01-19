@@ -73,6 +73,12 @@ const EnhancedCursorFollower = () => {
     };
 
     const animate = () => {
+      // Safety check for canvas
+      if (!canvas || canvas.width === 0 || canvas.height === 0) {
+        requestAnimationFrame(animate);
+        return;
+      }
+      
       // Clear canvas
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -98,13 +104,15 @@ const EnhancedCursorFollower = () => {
         }
       });
 
-      // Draw cursor glow on canvas
-      const gradient = ctx.createRadialGradient(dotX, dotY, 0, dotX, dotY, 80);
-      gradient.addColorStop(0, 'rgba(6, 182, 212, 0.4)');
-      gradient.addColorStop(0.5, 'rgba(6, 182, 212, 0.2)');
-      gradient.addColorStop(1, 'rgba(6, 182, 212, 0)');
-      ctx.fillStyle = gradient;
-      ctx.fillRect(dotX - 80, dotY - 80, 160, 160);
+      // Draw cursor glow on canvas with safety check
+      if (isFinite(dotX) && isFinite(dotY)) {
+        const gradient = ctx.createRadialGradient(dotX, dotY, 0, dotX, dotY, 80);
+        gradient.addColorStop(0, 'rgba(6, 182, 212, 0.4)');
+        gradient.addColorStop(0.5, 'rgba(6, 182, 212, 0.2)');
+        gradient.addColorStop(1, 'rgba(6, 182, 212, 0)');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(dotX - 80, dotY - 80, 160, 160);
+      }
 
       requestAnimationFrame(animate);
     };
