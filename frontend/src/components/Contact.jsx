@@ -72,10 +72,10 @@ const Contact = () => {
                 <div>
                   <p className="text-sm text-gray-400">Email</p>
                   <a
-                    href={`mailto:${personalInfo.email}`}
+                    href={`mailto:${personalInfo?.email || ''}`}
                     className="text-white hover:text-cyan-400 transition-colors"
                   >
-                    {personalInfo.email}
+                    {personalInfo?.email || 'Loading...'}
                   </a>
                 </div>
               </div>
@@ -89,10 +89,10 @@ const Contact = () => {
                 <div>
                   <p className="text-sm text-gray-400">Phone</p>
                   <a
-                    href={`tel:${personalInfo.phone}`}
+                    href={`tel:${personalInfo?.phone || ''}`}
                     className="text-white hover:text-cyan-400 transition-colors"
                   >
-                    {personalInfo.phone}
+                    {personalInfo?.phone || 'Loading...'}
                   </a>
                 </div>
               </div>
@@ -105,14 +105,14 @@ const Contact = () => {
                 </div>
                 <div>
                   <p className="text-sm text-gray-400">Location</p>
-                  <p className="text-white">{personalInfo.location}</p>
+                  <p className="text-white">{personalInfo?.location || 'Loading...'}</p>
                 </div>
               </div>
             </Card>
 
             <div className="flex gap-4">
               <a
-                href={personalInfo.social.github}
+                href={personalInfo?.social?.github || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 bg-slate-800 hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-110"
@@ -120,7 +120,7 @@ const Contact = () => {
                 <Github size={24} />
               </a>
               <a
-                href={personalInfo.social.linkedin}
+                href={personalInfo?.social?.linkedin || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 bg-slate-800 hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-110"
