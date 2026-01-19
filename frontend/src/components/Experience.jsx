@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Briefcase, MapPin, Calendar, ChevronRight, Award, TrendingUp } from 'lucide-react';
-import { experience } from '../data/mock';
+import { usePortfolio } from '../context/PortfolioContext';
 import { Card } from './ui/card';
 
 const Experience = () => {
+  const { portfolioData } = usePortfolio();
+  const experience = portfolioData.experience;
   const [inView, setInView] = useState(false);
   const [selectedExp, setSelectedExp] = useState(null);
   const sectionRef = useRef(null);
