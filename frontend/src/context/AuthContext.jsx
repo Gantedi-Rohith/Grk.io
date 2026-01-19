@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { authAPI } from '../services/api';
 
 const AuthContext = createContext();
 
@@ -12,10 +13,6 @@ export const useAuth = () => {
 
 export const AuthProvider = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [credentials, setCredentials] = useState(() => {
-    const saved = localStorage.getItem('adminCredentials');
-    return saved ? JSON.parse(saved) : { username: 'grk', password: 'admin123' };
-  });
 
   useEffect(() => {
     // Check if user is authenticated
@@ -25,13 +22,19 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
-  const login = (username, password) => {
-    if (username === credentials.username && password === credentials.password) {
-      setIsAuthenticated(true);
-      localStorage.setItem('isAuthenticated', 'true');
-      return true;
+  const login = async (username, password) => {
+    try {
+      const response = await authAPI.login(username, password);
+      if (response.data.success) {
+        setIsAuthenticated(true);
+        localStorage.setItem('isAuthenticated', 'true');
+        return true;
+      }
+      return false;
+    } catch (error) {
+      console.error('Login error:', error);
+      return false;
     }
-    return false;
   };
 
   const logout = () => {
@@ -39,14 +42,14 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('isAuthenticated');
   };
 
-  const changePassword = (currentPassword, newPassword) => {
-    if (currentPassword === credentials.password) {
-      const newCreds = { ...credentials, password: newPassword };
-      setCredentials(newCreds);
-      localStorage.setItem('adminCredentials', JSON.stringify(newCreds));
-      return true;
+  const changePassword = async (currentPassword, newPassword) => {
+    try {
+      const response = await authAPI.changePassword(currentPassword, newPassword);
+      return response.data.success;
+    } catch (error) {
+      console.error('Change password error:', error);
+      return false;
     }
-    return false;
   };
 
   const value = {
