@@ -4,7 +4,7 @@ import { usePortfolio } from '../context/PortfolioContext';
 
 const Footer = () => {
   const { portfolioData } = usePortfolio();
-  const personalInfo = portfolioData.personalInfo;
+  const personalInfo = portfolioData?.personalInfo || {};
   const currentYear = new Date().getFullYear();
 
   const scrollToSection = (e, href) => {
@@ -30,14 +30,14 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <h3 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent mb-4">
-              {personalInfo.name}
+              {personalInfo?.name || 'Portfolio'}
             </h3>
             <p className="text-gray-400 text-sm mb-4">
               Full Stack Developer & UI/UX Designer passionate about creating exceptional digital experiences.
             </p>
             <div className="flex gap-3">
               <a
-                href={personalInfo.social.github}
+                href={personalInfo?.social?.github || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 bg-slate-800 hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300"
@@ -45,7 +45,7 @@ const Footer = () => {
                 <Github size={18} />
               </a>
               <a
-                href={personalInfo.social.linkedin}
+                href={personalInfo?.social?.linkedin || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 bg-slate-800 hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300"
@@ -53,7 +53,7 @@ const Footer = () => {
                 <Linkedin size={18} />
               </a>
               <a
-                href={`mailto:${personalInfo.email}`}
+                href={`mailto:${personalInfo?.email || ''}`}
                 className="p-2 bg-slate-800 hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300"
               >
                 <Mail size={18} />
@@ -85,21 +85,21 @@ const Footer = () => {
             <ul className="space-y-2 text-sm">
               <li>
                 <a
-                  href={`mailto:${personalInfo.email}`}
+                  href={`mailto:${personalInfo?.email || ''}`}
                   className="text-gray-400 hover:text-cyan-400 transition-colors"
                 >
-                  {personalInfo.email}
+                  {personalInfo?.email || 'Loading...'}
                 </a>
               </li>
               <li>
                 <a
-                  href={`tel:${personalInfo.phone}`}
+                  href={`tel:${personalInfo?.phone || ''}`}
                   className="text-gray-400 hover:text-cyan-400 transition-colors"
                 >
-                  {personalInfo.phone}
+                  {personalInfo?.phone || 'Loading...'}
                 </a>
               </li>
-              <li className="text-gray-400">{personalInfo.location}</li>
+              <li className="text-gray-400">{personalInfo?.location || 'Loading...'}</li>
             </ul>
           </div>
         </div>
@@ -107,7 +107,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="border-t border-slate-800 pt-8 text-center">
           <p className="text-gray-400 text-sm flex items-center justify-center gap-2">
-            © {currentYear} {personalInfo.name}. Made with{' '}
+            © {currentYear} {personalInfo?.name || 'Portfolio'}. Made with{' '}
             <Heart className="text-red-500" size={16} fill="currentColor" /> and lots of coffee.
           </p>
         </div>
