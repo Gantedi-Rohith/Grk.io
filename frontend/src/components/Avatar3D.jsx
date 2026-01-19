@@ -56,19 +56,19 @@ const Avatar3D = ({ expression = 'neutral', onHoverButton = null }) => {
   useEffect(() => {
     switch(expression) {
       case 'excited':
-        setEyeScale(1.15);
+        setEyeScale(1.2); // More dramatic eye widening
         setMouthState('smile');
-        setEyebrowAngle(-5);
+        setEyebrowAngle(-8); // More pronounced eyebrow raise
         break;
       case 'friendly':
-        setEyeScale(1.05);
+        setEyeScale(1.08);
         setMouthState('gentle-smile');
-        setEyebrowAngle(-2);
+        setEyebrowAngle(-3);
         break;
       case 'thinking':
-        setEyeScale(0.95);
+        setEyeScale(0.92);
         setMouthState('neutral');
-        setEyebrowAngle(3);
+        setEyebrowAngle(4);
         break;
       default:
         setEyeScale(1);
