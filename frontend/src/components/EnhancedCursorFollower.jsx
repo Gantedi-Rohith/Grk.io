@@ -94,12 +94,12 @@ const EnhancedCursorFollower = () => {
       });
 
       // Draw cursor glow on canvas
-      const gradient = ctx.createRadialGradient(cursorX, cursorY, 0, cursorX, cursorY, 100);
-      gradient.addColorStop(0, 'rgba(6, 182, 212, 0.3)');
-      gradient.addColorStop(0.5, 'rgba(6, 182, 212, 0.1)');
+      const gradient = ctx.createRadialGradient(dotX, dotY, 0, dotX, dotY, 80);
+      gradient.addColorStop(0, 'rgba(6, 182, 212, 0.4)');
+      gradient.addColorStop(0.5, 'rgba(6, 182, 212, 0.2)');
       gradient.addColorStop(1, 'rgba(6, 182, 212, 0)');
       ctx.fillStyle = gradient;
-      ctx.fillRect(cursorX - 100, cursorY - 100, 200, 200);
+      ctx.fillRect(dotX - 80, dotY - 80, 160, 160);
 
       requestAnimationFrame(animate);
     };
