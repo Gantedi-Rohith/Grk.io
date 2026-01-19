@@ -1,9 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Calendar, MapPin, Award, Briefcase } from 'lucide-react';
-import { personalInfo, stats } from '../data/mock';
+import { usePortfolio } from '../context/PortfolioContext';
 import { Card } from './ui/card';
 
 const About = () => {
+  const { portfolioData } = usePortfolio();
+  const personalInfo = portfolioData.personalInfo;
+  const stats = portfolioData.stats;
   const [inView, setInView] = useState(false);
   const [counters, setCounters] = useState(stats.map(() => 0));
   const sectionRef = useRef(null);
