@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { PortfolioProvider, usePortfolio } from "./context/PortfolioContext";
@@ -22,7 +22,16 @@ import { Toaster } from "./components/ui/toaster";
 
 const Home = () => {
   const { portfolioData } = usePortfolio();
-  const visibility = portfolioData?.personalInfo?.sectionVisibility || {
+  const [config, setConfig] = useState(null);
+  
+  useEffect(() => {
+    // Get config from portfolio data or fetch separately
+    if (portfolioData?.config) {
+      setConfig(portfolioData.config);
+    }
+  }, [portfolioData]);
+
+  const visibility = config?.sectionVisibility || {
     about: true,
     skills: true,
     experience: true,
@@ -32,19 +41,33 @@ const Home = () => {
     contact: true
   };
 
+  const accentColor = config?.theme?.accentColor || 'cyan';
+
   useEffect(() => {
-    document.title = "Rohith Gantedi | UI/UX Designer & Full Stack Developer";
+    const name = portfolioData?.personalInfo?.name || "Portfolio";
+    const title = portfolioData?.personalInfo?.title || "Developer";
+    document.title = `${name} | ${title}`;
     
     const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', 'Rohith Gantedi - Experienced Full Stack Developer and UI/UX Designer specializing in web and mobile application development with expertise in Angular, React, Ionic, and modern web technologies.');
+    if (metaDescription && portfolioData?.personalInfo?.bio) {
+      metaDescription.setAttribute('content', portfolioData.personalInfo.bio.substring(0, 160));
     }
-    
-    const metaKeywords = document.querySelector('meta[name="keywords"]');
-    if (metaKeywords) {
-      metaKeywords.setAttribute('content', 'Full Stack Developer, UI/UX Designer, Web Developer, Mobile App Developer, Angular, React, Ionic, TypeScript, JavaScript, Hyderabad');
-    }
-  }, []);
+  }, [portfolioData]);
+
+  // Apply theme accent color via CSS variables
+  useEffect(() => {
+    const colors = {
+      cyan: { primary: '6, 182, 212', secondary: '20, 184, 166' },
+      purple: { primary: '168, 85, 247', secondary: '236, 72, 153' },
+      green: { primary: '34, 197, 94', secondary: '16, 185, 129' },
+      orange: { primary: '249, 115, 22', secondary: '245, 158, 11' },
+      blue: { primary: '59, 130, 246', secondary: '99, 102, 241' },
+      rose: { primary: '244, 63, 94', secondary: '239, 68, 68' }
+    };
+    const theme = colors[accentColor] || colors.cyan;
+    document.documentElement.style.setProperty('--accent-primary', theme.primary);
+    document.documentElement.style.setProperty('--accent-secondary', theme.secondary);
+  }, [accentColor]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-slate-900 to-black relative">
