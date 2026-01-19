@@ -136,7 +136,7 @@ const Hero = () => {
 
             <div className="flex gap-4 justify-center md:justify-start animate-fade-in">
               <a
-                href={personalInfo.social.github}
+                href={personalInfo?.social?.github || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 bg-slate-800/50 backdrop-blur-sm hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
@@ -144,7 +144,7 @@ const Hero = () => {
                 <Github size={24} />
               </a>
               <a
-                href={personalInfo.social.linkedin}
+                href={personalInfo?.social?.linkedin || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 bg-slate-800/50 backdrop-blur-sm hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
@@ -152,7 +152,7 @@ const Hero = () => {
                 <Linkedin size={24} />
               </a>
               <a
-                href={`mailto:${personalInfo.email}`}
+                href={`mailto:${personalInfo?.email || ''}`}
                 className="p-3 bg-slate-800/50 backdrop-blur-sm hover:bg-cyan-400 text-gray-300 hover:text-black rounded-full transition-all duration-300 transform hover:scale-125 hover:rotate-12 hover:shadow-lg hover:shadow-cyan-400/50"
               >
                 <Mail size={24} />
