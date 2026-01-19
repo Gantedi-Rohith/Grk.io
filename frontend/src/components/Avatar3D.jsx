@@ -3,16 +3,21 @@ import React, { useEffect, useRef, useState } from 'react';
 const Avatar3D = () => {
   const avatarRef = useRef(null);
   const [rotation, setRotation] = useState({ x: 0, y: 0 });
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     const handleMouseMove = (e) => {
-      const centerX = window.innerWidth / 2;
-      const centerY = window.innerHeight / 2;
-      
-      const rotateY = ((e.clientX - centerX) / centerX) * 20;
-      const rotateX = ((e.clientY - centerY) / centerY) * -20;
-      
-      setRotation({ x: rotateX, y: rotateY });
+      const rect = avatarRef.current?.getBoundingClientRect();
+      if (rect) {
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        
+        const rotateY = ((e.clientX - centerX) / (rect.width / 2)) * 25;
+        const rotateX = ((e.clientY - centerY) / (rect.height / 2)) * -25;
+        
+        setRotation({ x: rotateX, y: rotateY });
+        setMousePos({ x: e.clientX, y: e.clientY });
+      }
     };
 
     window.addEventListener('mousemove', handleMouseMove);
