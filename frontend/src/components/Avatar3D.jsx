@@ -524,7 +524,8 @@ const Avatar3D = ({ expression = 'neutral', onHoverButton = null }) => {
         }
 
         .eye.blinking {
-          transform: scaleY(0.1) !important;
+          transform: scaleY(0.05) !important;
+          transition: transform 0.08s ease-in-out !important;
         }
 
         .eye-outer-ring {
