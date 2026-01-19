@@ -114,21 +114,26 @@ const Hero = () => {
             <div className="flex flex-wrap gap-4 justify-center md:justify-start mb-8 animate-fade-in-up">
               <Button
                 size="lg"
-                className="bg-gradient-to-r from-cyan-400 to-teal-400 hover:from-cyan-500 hover:to-teal-500 text-black font-semibold transition-all duration-300 transform hover:scale-110 hover:shadow-2xl hover:shadow-cyan-400/50 animate-pulse-slow"
+                className="group relative bg-gradient-to-r from-cyan-400 to-teal-400 hover:from-cyan-300 hover:to-teal-300 text-black font-semibold transition-all duration-500 transform hover:scale-110 hover:shadow-2xl hover:shadow-cyan-400/60 overflow-hidden"
                 onClick={(e) => scrollToSection(e, '#projects')}
                 onMouseEnter={() => setRobotExpression('excited')}
                 onMouseLeave={() => setRobotExpression('neutral')}
+                data-testid="view-my-work-btn"
               >
-                View My Work
-                <ArrowRight className="ml-2 animate-bounce-horizontal" size={20} />
+                <span className="relative z-10 flex items-center">
+                  View My Work
+                  <ArrowRight className="ml-2 transition-transform duration-300 group-hover:translate-x-1" size={20} />
+                </span>
+                <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/40 to-white/0 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700 skew-x-12" />
               </Button>
               <Button
                 size="lg"
                 variant="outline"
-                className="border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black transition-all duration-300 transform hover:scale-110 backdrop-blur-sm"
+                className="border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black transition-all duration-300 transform hover:scale-110 backdrop-blur-sm hover:shadow-lg hover:shadow-cyan-400/30"
                 onClick={(e) => scrollToSection(e, '#contact')}
                 onMouseEnter={() => setRobotExpression('friendly')}
                 onMouseLeave={() => setRobotExpression('neutral')}
+                data-testid="get-in-touch-btn"
               >
                 Get In Touch
               </Button>
