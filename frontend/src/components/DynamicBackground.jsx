@@ -114,7 +114,7 @@ const DynamicBackground = () => {
           const dy = particles[a].y - particles[b].y;
           const distance = Math.sqrt(dx * dx + dy * dy);
 
-          if (distance < connectionDistance) {
+          if (distance < connectionDistance && isFinite(distance)) {
             const opacity = 1 - distance / connectionDistance;
             ctx.strokeStyle = `rgba(6, 182, 212, ${opacity * 0.4})`;
             ctx.lineWidth = 1;
