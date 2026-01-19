@@ -138,7 +138,7 @@ const Hero = () => {
 
           {/* Right Side - 3D Avatar */}
           <div className="flex justify-center items-center animate-fade-in">
-            <Avatar3D />
+            <Avatar3D expression={robotExpression} />
           </div>
         </div>
       </div>
