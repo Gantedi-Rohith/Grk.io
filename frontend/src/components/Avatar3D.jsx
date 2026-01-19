@@ -396,67 +396,158 @@ const Avatar3D = ({ expression = 'neutral', onHoverButton = null }) => {
           border-radius: inherit;
         }
 
+        /* Depth layers for 3D effect */
+        .face-depth-layer {
+          position: absolute;
+          border-radius: inherit;
+        }
+
+        .face-depth-1 {
+          inset: 3px;
+          background: linear-gradient(145deg, rgba(26, 26, 26, 0.8), transparent);
+          box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
+        }
+
+        .face-depth-2 {
+          inset: 6px;
+          background: linear-gradient(145deg, rgba(10, 10, 10, 0.5), transparent);
+        }
+
         /* Face Contours */
         .face-contour-left,
         .face-contour-right {
           position: absolute;
           top: 20px;
-          width: 25px;
-          height: 70px;
-          background: linear-gradient(to bottom, rgba(255, 255, 255, 0.05), transparent);
+          width: 28px;
+          height: 75px;
+          background: linear-gradient(to bottom, 
+            rgba(255, 255, 255, 0.08) 0%,
+            rgba(6, 182, 212, 0.05) 30%,
+            transparent 70%
+          );
           border-radius: 15px;
+          box-shadow: inset 0 1px 3px rgba(6, 182, 212, 0.2);
         }
 
         .face-contour-left {
           left: 8px;
-          border-right: 1px solid rgba(6, 182, 212, 0.15);
+          border-right: 1px solid rgba(6, 182, 212, 0.2);
         }
 
         .face-contour-right {
           right: 8px;
-          border-left: 1px solid rgba(6, 182, 212, 0.15);
+          border-left: 1px solid rgba(6, 182, 212, 0.2);
         }
 
-        /* Eye Sockets */
+        /* Eyebrows - Expressive */
+        .eyebrow {
+          position: absolute;
+          top: 22px;
+          width: 24px;
+          height: 4px;
+          background: linear-gradient(90deg, 
+            transparent 0%,
+            rgba(6, 182, 212, 0.8) 20%,
+            rgba(6, 182, 212, 0.9) 50%,
+            rgba(6, 182, 212, 0.8) 80%,
+            transparent 100%
+          );
+          border-radius: 2px;
+          transform-origin: center;
+          box-shadow: 0 0 8px rgba(6, 182, 212, 0.5);
+        }
+
+        .eyebrow-left {
+          left: 21px;
+        }
+
+        .eyebrow-right {
+          right: 21px;
+        }
+
+        .eyebrow-glow {
+          position: absolute;
+          inset: -3px;
+          background: radial-gradient(ellipse, rgba(6, 182, 212, 0.4), transparent 70%);
+          filter: blur(4px);
+          animation: eyebrow-glow-pulse 3s ease-in-out infinite;
+        }
+
+        /* Eye Sockets with depth */
         .eye-socket {
           position: absolute;
-          top: 32px;
-          width: 28px;
-          height: 28px;
-          background: radial-gradient(circle, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.7));
+          top: 35px;
+          width: 30px;
+          height: 30px;
+          background: radial-gradient(circle at center, 
+            rgba(0, 0, 0, 0.95) 0%,
+            rgba(0, 0, 0, 0.8) 70%,
+            rgba(0, 0, 0, 0.6) 100%
+          );
           border-radius: 50%;
           box-shadow: 
-            inset 0 2px 8px rgba(0, 0, 0, 0.9),
-            0 0 10px rgba(6, 182, 212, 0.2);
-          border: 1px solid rgba(6, 182, 212, 0.3);
+            inset 0 3px 12px rgba(0, 0, 0, 0.9),
+            inset 0 -2px 8px rgba(6, 182, 212, 0.1),
+            0 0 12px rgba(6, 182, 212, 0.25);
+          border: 1px solid rgba(6, 182, 212, 0.35);
           overflow: hidden;
         }
 
         .eye-socket-left {
-          left: 20px;
+          left: 19px;
         }
 
         .eye-socket-right {
-          right: 20px;
+          right: 19px;
         }
 
-        /* Eyes - Cursor Tracking */
+        .eye-socket-depth {
+          position: absolute;
+          inset: 2px;
+          background: radial-gradient(circle, transparent 40%, rgba(0, 0, 0, 0.8) 100%);
+          border-radius: 50%;
+        }
+
+        /* Eyes - Enhanced with multiple layers */
         .eye {
           position: absolute;
           top: 50%;
           left: 50%;
-          width: 18px;
-          height: 18px;
-          margin-left: -9px;
-          margin-top: -9px;
-          background: radial-gradient(circle at 30% 30%, #06b6d4, #0891b2);
+          width: 20px;
+          height: 20px;
+          margin-left: -10px;
+          margin-top: -10px;
           border-radius: 50%;
-          box-shadow: 
-            0 0 20px rgba(6, 182, 212, 0.9),
-            0 0 30px rgba(6, 182, 212, 0.6),
-            inset 0 2px 6px rgba(255, 255, 255, 0.5);
           transition: none;
           will-change: transform;
+        }
+
+        .eye.blinking {
+          transform: scaleY(0.1) !important;
+        }
+
+        .eye-outer-ring {
+          position: absolute;
+          inset: -2px;
+          border: 2px solid rgba(6, 182, 212, 0.4);
+          border-radius: 50%;
+          box-shadow: 0 0 8px rgba(6, 182, 212, 0.6);
+          animation: ring-pulse 2s ease-in-out infinite;
+        }
+
+        .eye-iris {
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(circle at 35% 35%, 
+            #14b8a6 0%,
+            #06b6d4 40%,
+            #0891b2 100%
+          );
+          border-radius: 50%;
+          box-shadow: 
+            inset 0 2px 8px rgba(255, 255, 255, 0.4),
+            inset 0 -2px 6px rgba(0, 0, 0, 0.6),
+            0 0 20px rgba(6, 182, 212, 0.8);
         }
 
         .eye-pupil {
@@ -464,54 +555,168 @@ const Avatar3D = ({ expression = 'neutral', onHoverButton = null }) => {
           top: 50%;
           left: 50%;
           transform: translate(-50%, -50%);
-          width: 8px;
-          height: 8px;
-          background: #000;
+          width: 9px;
+          height: 9px;
+          background: radial-gradient(circle at 40% 40%, 
+            #000 0%,
+            #000 60%,
+            rgba(0, 0, 0, 0.8) 100%
+          );
           border-radius: 50%;
-          box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+          box-shadow: 
+            inset 0 1px 3px rgba(0, 0, 0, 0.9),
+            0 0 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .eye-highlight {
+          position: absolute;
+          top: 25%;
+          left: 30%;
+          width: 6px;
+          height: 6px;
+          background: radial-gradient(circle, 
+            rgba(255, 255, 255, 0.9) 0%,
+            rgba(255, 255, 255, 0.6) 50%,
+            transparent 100%
+          );
+          border-radius: 50%;
+          filter: blur(1px);
         }
 
         .eye-glow {
           position: absolute;
-          top: -8px;
-          left: -8px;
-          width: 34px;
-          height: 34px;
+          top: -10px;
+          left: -10px;
+          width: 40px;
+          height: 40px;
           background: radial-gradient(circle, rgba(6, 182, 212, 0.6), transparent 70%);
           border-radius: 50%;
-          filter: blur(10px);
+          filter: blur(12px);
           animation: eye-glow-pulse 2s ease-in-out infinite;
         }
 
-        /* Visor strip - below eyes */
-        .visor-strip {
+        /* Mouth - Light strip with expressions */
+        .mouth-container {
           position: absolute;
-          top: 70px;
-          left: 15px;
-          width: 80px;
-          height: 20px;
-          background: linear-gradient(90deg, 
-            #06b6d4 0%, 
-            #14b8a6 50%, 
-            #06b6d4 100%
-          );
-          border-radius: 4px;
-          box-shadow: 
-            0 0 20px rgba(6, 182, 212, 0.9),
-            0 0 35px rgba(6, 182, 212, 0.5),
-            inset 0 2px 8px rgba(255, 255, 255, 0.4);
-          animation: visor-scan 2s ease-in-out infinite;
+          top: 72px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 70px;
+          height: 18px;
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .visor-glow-effect {
+        .mouth-strip {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          display: flex;
+          gap: 3px;
+          justify-content: center;
+          align-items: center;
+          filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.6));
+        }
+
+        .mouth-segment {
+          width: 10px;
+          height: 100%;
+          background: linear-gradient(180deg, 
+            #06b6d4 0%,
+            #14b8a6 50%,
+            #06b6d4 100%
+          );
+          border-radius: 2px;
+          box-shadow: 
+            inset 0 1px 3px rgba(255, 255, 255, 0.4),
+            0 0 6px rgba(6, 182, 212, 0.8);
+          transition: all 0.3s ease-out;
+        }
+
+        /* Mouth expressions */
+        .mouth-neutral .mouth-strip {
+          transform: scaleX(1) scaleY(1);
+        }
+
+        .mouth-neutral .mouth-segment {
+          height: 100%;
+        }
+
+        .mouth-smile .mouth-strip {
+          transform: scaleX(1.1);
+        }
+
+        .mouth-smile .mouth-segment-1,
+        .mouth-smile .mouth-segment-5 {
+          height: 70%;
+          align-self: flex-end;
+        }
+
+        .mouth-smile .mouth-segment-2,
+        .mouth-smile .mouth-segment-4 {
+          height: 90%;
+          align-self: flex-end;
+        }
+
+        .mouth-smile .mouth-segment-3 {
+          height: 100%;
+        }
+
+        .mouth-gentle-smile .mouth-strip {
+          transform: scaleX(1.05);
+        }
+
+        .mouth-gentle-smile .mouth-segment-1,
+        .mouth-gentle-smile .mouth-segment-5 {
+          height: 85%;
+          align-self: flex-end;
+        }
+
+        .mouth-gentle-smile .mouth-segment-2,
+        .mouth-gentle-smile .mouth-segment-4 {
+          height: 95%;
+          align-self: flex-end;
+        }
+
+        .mouth-glow {
           position: absolute;
-          top: 68px;
-          left: 13px;
-          width: 84px;
-          height: 24px;
-          background: radial-gradient(ellipse, rgba(6, 182, 212, 0.7), transparent 70%);
-          filter: blur(12px);
-          animation: glow-pulse 2s ease-in-out infinite;
+          inset: -5px;
+          background: radial-gradient(ellipse, rgba(6, 182, 212, 0.4), transparent 70%);
+          filter: blur(10px);
+          animation: mouth-glow-pulse 2.5s ease-in-out infinite;
+        }
+
+        /* Cheek panels for depth */
+        .cheek-panel {
+          position: absolute;
+          top: 50px;
+          width: 22px;
+          height: 35px;
+          background: linear-gradient(145deg, 
+            rgba(26, 26, 26, 0.6),
+            rgba(10, 10, 10, 0.8)
+          );
+          border-radius: 8px;
+          box-shadow: 
+            inset 1px 1px 3px rgba(255, 255, 255, 0.05),
+            inset -1px -1px 3px rgba(0, 0, 0, 0.8);
+          border: 1px solid rgba(6, 182, 212, 0.15);
+        }
+
+        .cheek-panel-left {
+          left: 10px;
+        }
+
+        .cheek-panel-right {
+          right: 10px;
+        }
+
+        .head-panel-lines {
+          position: absolute;
+          inset: 10px;
+          border-radius: inherit;
+          border-top: 1px solid rgba(6, 182, 212, 0.1);
+          border-bottom: 1px solid rgba(6, 182, 212, 0.1);
+          pointer-events: none;
         }
 
         .head-shine {
