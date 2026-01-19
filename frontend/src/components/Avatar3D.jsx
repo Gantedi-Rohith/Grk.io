@@ -165,53 +165,105 @@ const Avatar3D = ({ expression = 'neutral', onHoverButton = null }) => {
         ref={avatarRef}
         className="avatar-3d"
         style={{
-          transform: `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)`,
+          transform: `rotateX(${rotation.x + microMovement.y}deg) rotateY(${rotation.y + microMovement.x}deg)`,
         }}
       >
-        {/* Head - Enhanced with Face Structure */}
+        {/* Head - Enhanced with Face Structure and Depth */}
         <div 
           ref={headRef}
           className="avatar-head"
         >
-          {/* Face plate */}
+          {/* Face plate with depth layers */}
           <div className="face-plate">
+            <div className="face-depth-layer face-depth-1"></div>
+            <div className="face-depth-layer face-depth-2"></div>
+            
             <div className="face-contour-left"></div>
             <div className="face-contour-right"></div>
             
-            {/* Eye sockets */}
+            {/* Eyebrows - Expressive */}
+            <div 
+              ref={leftEyebrowRef}
+              className="eyebrow eyebrow-left"
+              style={{
+                transform: `rotate(${eyebrowAngle}deg)`,
+                transition: 'transform 0.3s ease-out'
+              }}
+            >
+              <div className="eyebrow-glow"></div>
+            </div>
+            
+            <div 
+              ref={rightEyebrowRef}
+              className="eyebrow eyebrow-right"
+              style={{
+                transform: `rotate(${-eyebrowAngle}deg)`,
+                transition: 'transform 0.3s ease-out'
+              }}
+            >
+              <div className="eyebrow-glow"></div>
+            </div>
+            
+            {/* Eye sockets with better depth */}
             <div className="eye-socket eye-socket-left">
+              <div className="eye-socket-depth"></div>
               <div 
                 ref={leftEyeRef}
-                className="eye eye-left"
+                className={`eye eye-left ${isBlinking ? 'blinking' : ''}`}
                 style={{
-                  transform: `translate(${eyePosition.x}px, ${eyePosition.y}px)`
+                  transform: `translate(${eyePosition.x}px, ${eyePosition.y}px) scale(${eyeScale})`,
+                  transition: isBlinking ? 'transform 0.15s ease-out' : 'transform 0.3s ease-out'
                 }}
               >
+                <div className="eye-outer-ring"></div>
+                <div className="eye-iris"></div>
                 <div className="eye-pupil"></div>
+                <div className="eye-highlight"></div>
                 <div className="eye-glow"></div>
               </div>
             </div>
             
             <div className="eye-socket eye-socket-right">
+              <div className="eye-socket-depth"></div>
               <div 
                 ref={rightEyeRef}
-                className="eye eye-right"
+                className={`eye eye-right ${isBlinking ? 'blinking' : ''}`}
                 style={{
-                  transform: `translate(${eyePosition.x}px, ${eyePosition.y}px)`
+                  transform: `translate(${eyePosition.x}px, ${eyePosition.y}px) scale(${eyeScale})`,
+                  transition: isBlinking ? 'transform 0.15s ease-out' : 'transform 0.3s ease-out'
                 }}
               >
+                <div className="eye-outer-ring"></div>
+                <div className="eye-iris"></div>
                 <div className="eye-pupil"></div>
+                <div className="eye-highlight"></div>
                 <div className="eye-glow"></div>
               </div>
             </div>
 
-            {/* Visor strip below eyes */}
-            <div className="visor-strip"></div>
-            <div className="visor-glow-effect"></div>
+            {/* Mouth - Light strip with expressions */}
+            <div 
+              ref={mouthRef}
+              className={`mouth-container mouth-${mouthState}`}
+            >
+              <div className="mouth-strip">
+                <div className="mouth-segment mouth-segment-1"></div>
+                <div className="mouth-segment mouth-segment-2"></div>
+                <div className="mouth-segment mouth-segment-3"></div>
+                <div className="mouth-segment mouth-segment-4"></div>
+                <div className="mouth-segment mouth-segment-5"></div>
+              </div>
+              <div className="mouth-glow"></div>
+            </div>
+
+            {/* Cheek panels for depth */}
+            <div className="cheek-panel cheek-panel-left"></div>
+            <div className="cheek-panel cheek-panel-right"></div>
           </div>
           
           <div className="head-shine"></div>
           <div className="head-reflection"></div>
+          <div className="head-panel-lines"></div>
         </div>
 
         {/* Neck Joint */}
