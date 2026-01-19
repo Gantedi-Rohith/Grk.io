@@ -228,8 +228,8 @@ const Avatar3D = () => {
 
       <style jsx>{`
         .avatar-container {
-          width: 350px;
-          height: 450px;
+          width: 450px;
+          height: 550px;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -237,13 +237,720 @@ const Avatar3D = () => {
         }
 
         .avatar-3d {
-          width: 220px;
-          height: 380px;
+          width: 280px;
+          height: 480px;
           position: relative;
           transform-style: preserve-3d;
-          filter: drop-shadow(0 0 40px rgba(6, 182, 212, 0.6));
+          filter: drop-shadow(0 0 50px rgba(6, 182, 212, 0.6));
           animation: float-gentle 4s ease-in-out infinite;
+          will-change: transform;
         }
+
+        /* Head - Enhanced with Face Structure */
+        .avatar-head {
+          position: absolute;
+          top: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 110px;
+          height: 115px;
+          background: linear-gradient(145deg, #0a0a0a 0%, #1a1a1a 50%, #000000 100%);
+          border-radius: 25px 25px 15px 15px;
+          box-shadow: 
+            inset 3px 3px 20px rgba(255, 255, 255, 0.15),
+            inset -3px -3px 15px rgba(0, 0, 0, 0.8),
+            0 10px 30px rgba(0, 0, 0, 0.8);
+          overflow: hidden;
+          will-change: transform;
+        }
+
+        .face-plate {
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+        }
+
+        /* Face Contours */
+        .face-contour-left,
+        .face-contour-right {
+          position: absolute;
+          top: 20px;
+          width: 25px;
+          height: 70px;
+          background: linear-gradient(to bottom, rgba(255, 255, 255, 0.05), transparent);
+          border-radius: 15px;
+        }
+
+        .face-contour-left {
+          left: 8px;
+          border-right: 1px solid rgba(6, 182, 212, 0.15);
+        }
+
+        .face-contour-right {
+          right: 8px;
+          border-left: 1px solid rgba(6, 182, 212, 0.15);
+        }
+
+        /* Eye Sockets */
+        .eye-socket {
+          position: absolute;
+          top: 32px;
+          width: 28px;
+          height: 28px;
+          background: radial-gradient(circle, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.7));
+          border-radius: 50%;
+          box-shadow: 
+            inset 0 2px 8px rgba(0, 0, 0, 0.9),
+            0 0 10px rgba(6, 182, 212, 0.2);
+          border: 1px solid rgba(6, 182, 212, 0.3);
+          overflow: hidden;
+        }
+
+        .eye-socket-left {
+          left: 20px;
+        }
+
+        .eye-socket-right {
+          right: 20px;
+        }
+
+        /* Eyes - Cursor Tracking */
+        .eye {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 18px;
+          height: 18px;
+          margin-left: -9px;
+          margin-top: -9px;
+          background: radial-gradient(circle at 30% 30%, #06b6d4, #0891b2);
+          border-radius: 50%;
+          box-shadow: 
+            0 0 20px rgba(6, 182, 212, 0.9),
+            0 0 30px rgba(6, 182, 212, 0.6),
+            inset 0 2px 6px rgba(255, 255, 255, 0.5);
+          transition: none;
+          will-change: transform;
+        }
+
+        .eye-pupil {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 8px;
+          height: 8px;
+          background: #000;
+          border-radius: 50%;
+          box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+        }
+
+        .eye-glow {
+          position: absolute;
+          top: -8px;
+          left: -8px;
+          width: 34px;
+          height: 34px;
+          background: radial-gradient(circle, rgba(6, 182, 212, 0.6), transparent 70%);
+          border-radius: 50%;
+          filter: blur(10px);
+          animation: eye-glow-pulse 2s ease-in-out infinite;
+        }
+
+        /* Visor strip - below eyes */
+        .visor-strip {
+          position: absolute;
+          top: 70px;
+          left: 15px;
+          width: 80px;
+          height: 20px;
+          background: linear-gradient(90deg, 
+            #06b6d4 0%, 
+            #14b8a6 50%, 
+            #06b6d4 100%
+          );
+          border-radius: 4px;
+          box-shadow: 
+            0 0 20px rgba(6, 182, 212, 0.9),
+            0 0 35px rgba(6, 182, 212, 0.5),
+            inset 0 2px 8px rgba(255, 255, 255, 0.4);
+          animation: visor-scan 2s ease-in-out infinite;
+        }
+
+        .visor-glow-effect {
+          position: absolute;
+          top: 68px;
+          left: 13px;
+          width: 84px;
+          height: 24px;
+          background: radial-gradient(ellipse, rgba(6, 182, 212, 0.7), transparent 70%);
+          filter: blur(12px);
+          animation: glow-pulse 2s ease-in-out infinite;
+        }
+
+        .head-shine {
+          position: absolute;
+          top: 8px;
+          left: 20px;
+          width: 50px;
+          height: 40px;
+          background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), transparent);
+          border-radius: 50% 30% 50% 30%;
+          filter: blur(10px);
+          animation: shine-move 4s ease-in-out infinite;
+        }
+
+        .head-reflection {
+          position: absolute;
+          top: 15px;
+          right: 18px;
+          width: 32px;
+          height: 45px;
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent);
+          border-radius: 50%;
+          filter: blur(6px);
+        }
+
+        /* Neck Joint */
+        .avatar-neck {
+          position: absolute;
+          top: 112px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 45px;
+          height: 20px;
+          background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+          border-radius: 10px;
+          box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        .neck-joint-ring {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 32px;
+          height: 10px;
+          border: 2px solid #06b6d4;
+          border-radius: 50%;
+          box-shadow: 0 0 10px rgba(6, 182, 212, 0.8);
+        }
+
+        /* Torso - Scaled up */
+        .avatar-torso {
+          position: absolute;
+          top: 135px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 130px;
+          height: 165px;
+          background: linear-gradient(145deg, #1a1a1a 0%, #0f0f0f 50%, #000000 100%);
+          border-radius: 30px;
+          box-shadow: 
+            inset 3px 3px 15px rgba(255, 255, 255, 0.1),
+            inset -3px -3px 15px rgba(0, 0, 0, 0.8),
+            0 12px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .torso-panel-left,
+        .torso-panel-right {
+          position: absolute;
+          top: 25px;
+          width: 45px;
+          height: 115px;
+          background: linear-gradient(145deg, #0a0a0a, #1a1a1a);
+          border-radius: 15px;
+          border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .torso-panel-left {
+          left: 10px;
+        }
+
+        .torso-panel-right {
+          right: 10px;
+        }
+
+        .avatar-chest-plate {
+          position: absolute;
+          top: 30px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 58px;
+          height: 90px;
+          background: linear-gradient(145deg, #000000, #1a1a1a);
+          border-radius: 22px;
+          border: 2px solid rgba(6, 182, 212, 0.4);
+          box-shadow: 
+            inset 0 2px 12px rgba(6, 182, 212, 0.3),
+            0 0 25px rgba(6, 182, 212, 0.2);
+        }
+
+        .chest-lines {
+          position: absolute;
+          top: 12px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 38px;
+          height: 65px;
+          border-top: 2px solid rgba(6, 182, 212, 0.3);
+          border-bottom: 2px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .avatar-core-light {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 26px;
+          height: 26px;
+          background: radial-gradient(circle, #06b6d4, #14b8a6);
+          border-radius: 50%;
+          box-shadow: 
+            0 0 35px #06b6d4,
+            0 0 60px rgba(6, 182, 212, 0.6),
+            inset 0 0 12px rgba(255, 255, 255, 0.8);
+          animation: core-pulse-enhanced 1.5s ease-in-out infinite;
+        }
+
+        .core-inner {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 12px;
+          height: 12px;
+          background: white;
+          border-radius: 50%;
+          animation: core-rotate 3s linear infinite;
+        }
+
+        /* Shoulders - Scaled up */
+        .avatar-shoulder {
+          position: absolute;
+          top: 142px;
+          width: 50px;
+          height: 50px;
+          background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+          border-radius: 50%;
+          box-shadow: 
+            inset 2px 2px 12px rgba(255, 255, 255, 0.1),
+            inset -2px -2px 10px rgba(0, 0, 0, 0.8),
+            0 6px 18px rgba(0, 0, 0, 0.6);
+        }
+
+        .avatar-shoulder-left {
+          left: 18px;
+        }
+
+        .avatar-shoulder-right {
+          right: 18px;
+        }
+
+        .shoulder-cap {
+          position: absolute;
+          top: 6px;
+          left: 6px;
+          width: 38px;
+          height: 38px;
+          background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+          border-radius: 50%;
+          filter: blur(4px);
+        }
+
+        .avatar-joint {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 30px;
+          height: 30px;
+          background: radial-gradient(circle, #06b6d4, #14b8a6);
+          border-radius: 50%;
+          box-shadow: 
+            0 0 18px rgba(6, 182, 212, 1),
+            0 0 30px rgba(6, 182, 212, 0.6),
+            inset 0 2px 6px rgba(255, 255, 255, 0.4);
+          animation: joint-pulse 2s ease-in-out infinite;
+        }
+
+        .joint-ring {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 38px;
+          height: 38px;
+          border: 2px solid rgba(6, 182, 212, 0.5);
+          border-radius: 50%;
+          animation: ring-rotate 4s linear infinite;
+        }
+
+        /* Arms - Scaled up */
+        .avatar-arm {
+          position: absolute;
+          top: 185px;
+          width: 35px;
+          height: 115px;
+        }
+
+        .avatar-arm-left {
+          left: 30px;
+          animation: arm-swing-left 4s ease-in-out infinite;
+        }
+
+        .avatar-arm-right {
+          right: 30px;
+          animation: arm-swing-right 4s ease-in-out infinite;
+        }
+
+        .arm-segment-upper,
+        .arm-segment-lower {
+          width: 100%;
+          height: 52px;
+          background: linear-gradient(180deg, #1a1a1a, #0f0f0f);
+          border-radius: 17px;
+          box-shadow: 
+            inset 1px 1px 6px rgba(255, 255, 255, 0.1),
+            inset -1px -1px 6px rgba(0, 0, 0, 0.8),
+            0 5px 14px rgba(0, 0, 0, 0.6);
+          border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .arm-segment-lower {
+          margin-top: 11px;
+        }
+
+        .avatar-elbow-joint {
+          position: absolute;
+          top: 54px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 20px;
+          height: 20px;
+          background: radial-gradient(circle, #14b8a6, #0a8a7a);
+          border-radius: 50%;
+          box-shadow: 
+            0 0 14px rgba(20, 184, 166, 0.9),
+            inset 0 1px 4px rgba(255, 255, 255, 0.3);
+          z-index: 10;
+        }
+
+        .joint-glow {
+          position: absolute;
+          top: -6px;
+          left: -6px;
+          width: 32px;
+          height: 32px;
+          background: radial-gradient(circle, rgba(20, 184, 166, 0.6), transparent);
+          border-radius: 50%;
+          animation: joint-glow-pulse 2s ease-in-out infinite;
+        }
+
+        /* Hip Section - Scaled up */
+        .avatar-hips {
+          position: absolute;
+          top: 295px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 100px;
+          height: 32px;
+          background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+          border-radius: 15px;
+          box-shadow: 
+            inset 0 2px 10px rgba(0, 0, 0, 0.8),
+            0 5px 15px rgba(0, 0, 0, 0.6);
+        }
+
+        .hip-plate {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 75px;
+          height: 18px;
+          background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.2), transparent);
+          border-radius: 10px;
+        }
+
+        /* Legs - Scaled up */
+        .avatar-legs {
+          position: absolute;
+          top: 325px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 115px;
+          height: 150px;
+          display: flex;
+          justify-content: space-around;
+        }
+
+        .avatar-leg {
+          width: 40px;
+          height: 140px;
+        }
+
+        .leg-segment-upper,
+        .leg-segment-lower {
+          width: 100%;
+          height: 62px;
+          background: linear-gradient(180deg, #1a1a1a, #0a0a0a);
+          border-radius: 20px;
+          box-shadow: 
+            inset 1px 1px 6px rgba(255, 255, 255, 0.1),
+            inset -1px -1px 6px rgba(0, 0, 0, 0.8),
+            0 5px 14px rgba(0, 0, 0, 0.6);
+          border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .leg-segment-lower {
+          margin-top: 16px;
+        }
+
+        .avatar-knee-joint {
+          position: absolute;
+          top: 62px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 20px;
+          height: 20px;
+          background: radial-gradient(circle, #14b8a6, #0a8a7a);
+          border-radius: 50%;
+          box-shadow: 
+            0 0 14px rgba(20, 184, 166, 0.9),
+            inset 0 1px 4px rgba(255, 255, 255, 0.3);
+          z-index: 10;
+        }
+
+        /* Energy Particles */
+        .energy-particles {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+        }
+
+        .particle {
+          position: absolute;
+          width: 7px;
+          height: 7px;
+          background: radial-gradient(circle, #06b6d4, transparent);
+          border-radius: 50%;
+          filter: blur(2px);
+        }
+
+        .particle-1 {
+          top: 18%;
+          left: 8%;
+          animation: particle-float-1 3s ease-in-out infinite;
+        }
+
+        .particle-2 {
+          top: 38%;
+          right: 12%;
+          animation: particle-float-2 4s ease-in-out infinite;
+        }
+
+        .particle-3 {
+          top: 58%;
+          left: 12%;
+          animation: particle-float-3 3.5s ease-in-out infinite;
+        }
+
+        .particle-4 {
+          top: 78%;
+          right: 8%;
+          animation: particle-float-4 4.5s ease-in-out infinite;
+        }
+
+        /* Animations */
+        @keyframes float-gentle {
+          0%, 100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(-18px);
+          }
+        }
+
+        @keyframes eye-glow-pulse {
+          0%, 100% {
+            opacity: 0.7;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 1;
+            transform: scale(1.15);
+          }
+        }
+
+        @keyframes visor-scan {
+          0%, 100% {
+            opacity: 1;
+            box-shadow: 
+              0 0 20px rgba(6, 182, 212, 0.9),
+              0 0 35px rgba(6, 182, 212, 0.5);
+          }
+          50% {
+            opacity: 0.75;
+            box-shadow: 
+              0 0 30px rgba(6, 182, 212, 1),
+              0 0 55px rgba(6, 182, 212, 0.7);
+          }
+        }
+
+        @keyframes glow-pulse {
+          0%, 100% {
+            opacity: 0.8;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 1;
+            transform: scale(1.12);
+          }
+        }
+
+        @keyframes shine-move {
+          0%, 100% {
+            opacity: 0.6;
+            transform: translate(0, 0);
+          }
+          50% {
+            opacity: 0.85;
+            transform: translate(12px, 6px);
+          }
+        }
+
+        @keyframes core-pulse-enhanced {
+          0%, 100% {
+            opacity: 0.9;
+            transform: translate(-50%, -50%) scale(1);
+            box-shadow: 
+              0 0 35px #06b6d4,
+              0 0 60px rgba(6, 182, 212, 0.6);
+          }
+          50% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.2);
+            box-shadow: 
+              0 0 45px #06b6d4,
+              0 0 80px rgba(6, 182, 212, 0.8);
+          }
+        }
+
+        @keyframes core-rotate {
+          from {
+            transform: translate(-50%, -50%) rotate(0deg);
+          }
+          to {
+            transform: translate(-50%, -50%) rotate(360deg);
+          }
+        }
+
+        @keyframes joint-pulse {
+          0%, 100% {
+            transform: translate(-50%, -50%) scale(1);
+            box-shadow: 0 0 18px rgba(6, 182, 212, 1);
+          }
+          50% {
+            transform: translate(-50%, -50%) scale(1.08);
+            box-shadow: 0 0 28px rgba(6, 182, 212, 1);
+          }
+        }
+
+        @keyframes joint-glow-pulse {
+          0%, 100% {
+            opacity: 0.6;
+          }
+          50% {
+            opacity: 1;
+          }
+        }
+
+        @keyframes ring-rotate {
+          from {
+            transform: translate(-50%, -50%) rotate(0deg);
+          }
+          to {
+            transform: translate(-50%, -50%) rotate(360deg);
+          }
+        }
+
+        @keyframes arm-swing-left {
+          0%, 100% {
+            transform: rotate(0deg);
+          }
+          25% {
+            transform: rotate(8deg);
+          }
+          75% {
+            transform: rotate(-5deg);
+          }
+        }
+
+        @keyframes arm-swing-right {
+          0%, 100% {
+            transform: rotate(0deg);
+          }
+          25% {
+            transform: rotate(-8deg);
+          }
+          75% {
+            transform: rotate(5deg);
+          }
+        }
+
+        @keyframes particle-float-1 {
+          0%, 100% {
+            transform: translate(0, 0);
+            opacity: 0;
+          }
+          10%, 90% {
+            opacity: 1;
+          }
+          50% {
+            transform: translate(-22px, -35px);
+          }
+        }
+
+        @keyframes particle-float-2 {
+          0%, 100% {
+            transform: translate(0, 0);
+            opacity: 0;
+          }
+          10%, 90% {
+            opacity: 1;
+          }
+          50% {
+            transform: translate(18px, -28px);
+          }
+        }
+
+        @keyframes particle-float-3 {
+          0%, 100% {
+            transform: translate(0, 0);
+            opacity: 0;
+          }
+          10%, 90% {
+            opacity: 1;
+          }
+          50% {
+            transform: translate(-18px, -24px);
+          }
+        }
+
+        @keyframes particle-float-4 {
+          0%, 100% {
+            transform: translate(0, 0);
+            opacity: 0;
+          }
+          10%, 90% {
+            opacity: 1;
+          }
+          50% {
+            transform: translate(24px, -40px);
+          }
+        }
+      `}</style>
 
         /* Head - Enhanced Glossy Design */
         .avatar-head {
