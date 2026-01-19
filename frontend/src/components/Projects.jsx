@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
-import { projects } from '../data/mock';
+import { usePortfolio } from '../context/PortfolioContext';
 import { Card } from './ui/card';
 import { Badge } from './ui/badge';
 
 const Projects = () => {
+  const { portfolioData } = usePortfolio();
+  const projects = portfolioData.projects;
   const [inView, setInView] = useState(false);
   const sectionRef = useRef(null);
 
