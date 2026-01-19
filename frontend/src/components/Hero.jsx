@@ -169,6 +169,7 @@ const Hero = () => {
           <div className="flex justify-center items-center animate-fade-in order-1 md:order-2 mb-4 md:mb-0">
             <div className="w-64 sm:w-72 md:w-full max-w-md">
               <Avatar3D expression={robotExpression} onRobotClick={handleRobotClick} />
+            </div>
           </div>
         </div>
       </div>
