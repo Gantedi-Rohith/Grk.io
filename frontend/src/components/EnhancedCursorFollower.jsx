@@ -143,7 +143,7 @@ const EnhancedCursorFollower = () => {
       
       {/* Small cursor dot with ring */}
       <div
-        ref={cursorRef}
+        ref={cursorDotRef}
         className="fixed top-0 left-0 pointer-events-none z-50 hidden md:block"
         style={{ transform: 'translate(-50%, -50%)' }}
       >
