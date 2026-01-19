@@ -157,27 +157,19 @@ const EnhancedCursorFollower = () => {
         }}
       />
       
-      {/* Small cursor dot with ring */}
+      {/* Subtle cursor glow (no circle) */}
       <div
         ref={cursorDotRef}
         className="fixed top-0 left-0 pointer-events-none z-50 hidden md:block"
         style={{ transform: 'translate(-50%, -50%)' }}
       >
-        <div className="relative">
-          {/* Outer ring */}
-          <div
-            className="w-6 h-6 border border-cyan-400 rounded-full opacity-80"
-            style={{ animation: 'spin 4s linear infinite' }}
-          />
-          {/* Inner dot */}
-          <div
-            className="absolute top-1/2 left-1/2 w-1.5 h-1.5 bg-cyan-400 rounded-full"
-            style={{
-              transform: 'translate(-50%, -50%)',
-              boxShadow: '0 0 15px rgba(6, 182, 212, 0.9), 0 0 30px rgba(6, 182, 212, 0.5)'
-            }}
-          />
-        </div>
+        <div
+          className="w-3 h-3 rounded-full"
+          style={{
+            background: 'radial-gradient(circle, rgba(6, 182, 212, 0.6) 0%, transparent 70%)',
+            boxShadow: '0 0 20px rgba(6, 182, 212, 0.4)'
+          }}
+        />
       </div>
 
       <style jsx>{`
