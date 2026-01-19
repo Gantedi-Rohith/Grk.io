@@ -1,4 +1,5 @@
-from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi import FastAPI, APIRouter, HTTPException, UploadFile, File, Form
+from fastapi.staticfiles import StaticFiles
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 import os
@@ -8,6 +9,9 @@ from pydantic import BaseModel, Field
 from typing import List, Optional, Dict, Any
 import json
 import bcrypt
+import shutil
+import uuid
+from datetime import datetime
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -16,6 +20,12 @@ load_dotenv(ROOT_DIR / '.env')
 DATA_DIR = ROOT_DIR / 'data'
 PORTFOLIO_FILE = DATA_DIR / 'portfolio.json'
 CREDENTIALS_FILE = DATA_DIR / 'credentials.json'
+CONFIG_FILE = DATA_DIR / 'config.json'
+UPLOADS_DIR = ROOT_DIR / 'uploads'
+
+# Ensure directories exist
+DATA_DIR.mkdir(exist_ok=True)
+UPLOADS_DIR.mkdir(exist_ok=True)
 
 # Create the main app
 app = FastAPI()
@@ -24,15 +34,14 @@ app = FastAPI()
 api_router = APIRouter(prefix="/api")
 
 # Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
 # Helper functions
 def read_json(file_path: Path) -> dict:
     try:
+        if not file_path.exists():
+            return {}
         with open(file_path, 'r', encoding='utf-8') as f:
             return json.load(f)
     except Exception as e:
@@ -46,6 +55,39 @@ def write_json(file_path: Path, data: dict):
     except Exception as e:
         logger.error(f"Error writing {file_path}: {e}")
         raise HTTPException(status_code=500, detail=f"Error writing file: {str(e)}")
+
+def get_default_config():
+    return {
+        "theme": {
+            "accentColor": "cyan",
+            "darkMode": True
+        },
+        "siteSettings": {
+            "siteTitle": "Portfolio",
+            "siteDescription": "Personal Portfolio Website",
+            "favicon": "",
+            "ogImage": ""
+        },
+        "sectionVisibility": {
+            "about": True,
+            "skills": True,
+            "experience": True,
+            "projects": True,
+            "services": True,
+            "education": True,
+            "contact": True
+        },
+        "socialLinks": {
+            "github": "",
+            "linkedin": "",
+            "twitter": "",
+            "email": ""
+        }
+    }
+
+# Initialize config if not exists
+if not CONFIG_FILE.exists():
+    write_json(CONFIG_FILE, get_default_config())
 
 # ==================== PYDANTIC MODELS ====================
 class LoginRequest(BaseModel):
@@ -69,6 +111,38 @@ class PersonalInfo(BaseModel):
     bio: Optional[str] = None
     resumeUrl: Optional[str] = None
     social: Optional[Dict[str, str]] = None
+    sectionVisibility: Optional[Dict[str, bool]] = None
+
+class ThemeSettings(BaseModel):
+    accentColor: str = "cyan"
+    darkMode: bool = True
+
+class SiteSettings(BaseModel):
+    siteTitle: Optional[str] = None
+    siteDescription: Optional[str] = None
+    favicon: Optional[str] = None
+    ogImage: Optional[str] = None
+
+class SectionVisibility(BaseModel):
+    about: bool = True
+    skills: bool = True
+    experience: bool = True
+    projects: bool = True
+    services: bool = True
+    education: bool = True
+    contact: bool = True
+
+class SocialLinks(BaseModel):
+    github: Optional[str] = ""
+    linkedin: Optional[str] = ""
+    twitter: Optional[str] = ""
+    email: Optional[str] = ""
+
+class ConfigUpdate(BaseModel):
+    theme: Optional[ThemeSettings] = None
+    siteSettings: Optional[SiteSettings] = None
+    sectionVisibility: Optional[SectionVisibility] = None
+    socialLinks: Optional[SocialLinks] = None
 
 class Skill(BaseModel):
     name: str
@@ -146,10 +220,137 @@ async def change_password(request: ChangePasswordRequest):
         logger.error(f"Change password error: {e}")
         raise HTTPException(status_code=500, detail="Server error")
 
+# ==================== CONFIG ROUTES ====================
+@api_router.get("/config")
+async def get_config():
+    config = read_json(CONFIG_FILE)
+    if not config:
+        config = get_default_config()
+        write_json(CONFIG_FILE, config)
+    return config
+
+@api_router.put("/config")
+async def update_config(config_update: ConfigUpdate):
+    config = read_json(CONFIG_FILE)
+    if not config:
+        config = get_default_config()
+    
+    update_dict = config_update.model_dump(exclude_none=True)
+    for key, value in update_dict.items():
+        if isinstance(value, dict):
+            config[key] = {**config.get(key, {}), **{k: v for k, v in value.items() if v is not None}}
+        else:
+            config[key] = value
+    
+    write_json(CONFIG_FILE, config)
+    return {"success": True, "data": config}
+
+@api_router.put("/config/theme")
+async def update_theme(theme: ThemeSettings):
+    config = read_json(CONFIG_FILE)
+    if not config:
+        config = get_default_config()
+    config['theme'] = theme.model_dump()
+    write_json(CONFIG_FILE, config)
+    return {"success": True, "data": config['theme']}
+
+@api_router.put("/config/visibility")
+async def update_visibility(visibility: SectionVisibility):
+    config = read_json(CONFIG_FILE)
+    if not config:
+        config = get_default_config()
+    config['sectionVisibility'] = visibility.model_dump()
+    write_json(CONFIG_FILE, config)
+    return {"success": True, "data": config['sectionVisibility']}
+
+@api_router.put("/config/social")
+async def update_social(social: SocialLinks):
+    config = read_json(CONFIG_FILE)
+    if not config:
+        config = get_default_config()
+    config['socialLinks'] = social.model_dump()
+    write_json(CONFIG_FILE, config)
+    return {"success": True, "data": config['socialLinks']}
+
+@api_router.put("/config/site")
+async def update_site_settings(settings: SiteSettings):
+    config = read_json(CONFIG_FILE)
+    if not config:
+        config = get_default_config()
+    update_dict = {k: v for k, v in settings.model_dump().items() if v is not None}
+    config['siteSettings'] = {**config.get('siteSettings', {}), **update_dict}
+    write_json(CONFIG_FILE, config)
+    return {"success": True, "data": config['siteSettings']}
+
+# ==================== FILE UPLOAD ROUTES ====================
+@api_router.post("/upload/resume")
+async def upload_resume(file: UploadFile = File(...)):
+    try:
+        # Validate file type
+        allowed_types = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document']
+        if file.content_type not in allowed_types:
+            raise HTTPException(status_code=400, detail="Only PDF and Word documents are allowed")
+        
+        # Generate unique filename
+        ext = file.filename.split('.')[-1] if '.' in file.filename else 'pdf'
+        filename = f"resume_{uuid.uuid4().hex[:8]}.{ext}"
+        filepath = UPLOADS_DIR / filename
+        
+        # Save file
+        with open(filepath, 'wb') as buffer:
+            shutil.copyfileobj(file.file, buffer)
+        
+        # Update portfolio with resume URL
+        file_url = f"/api/uploads/{filename}"
+        data = read_json(PORTFOLIO_FILE)
+        data['personalInfo']['resumeUrl'] = file_url
+        write_json(PORTFOLIO_FILE, data)
+        
+        return {"success": True, "url": file_url, "filename": filename}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Upload error: {e}")
+        raise HTTPException(status_code=500, detail=f"Upload failed: {str(e)}")
+
+@api_router.post("/upload/image")
+async def upload_image(file: UploadFile = File(...)):
+    try:
+        allowed_types = ['image/jpeg', 'image/png', 'image/gif', 'image/webp']
+        if file.content_type not in allowed_types:
+            raise HTTPException(status_code=400, detail="Only images are allowed")
+        
+        ext = file.filename.split('.')[-1] if '.' in file.filename else 'png'
+        filename = f"img_{uuid.uuid4().hex[:8]}.{ext}"
+        filepath = UPLOADS_DIR / filename
+        
+        with open(filepath, 'wb') as buffer:
+            shutil.copyfileobj(file.file, buffer)
+        
+        return {"success": True, "url": f"/api/uploads/{filename}", "filename": filename}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Upload error: {e}")
+        raise HTTPException(status_code=500, detail=f"Upload failed: {str(e)}")
+
+# Serve uploaded files
+@api_router.get("/uploads/{filename}")
+async def get_upload(filename: str):
+    from fastapi.responses import FileResponse
+    filepath = UPLOADS_DIR / filename
+    if not filepath.exists():
+        raise HTTPException(status_code=404, detail="File not found")
+    return FileResponse(filepath)
+
 # ==================== PORTFOLIO DATA ROUTES ====================
 @api_router.get("/portfolio")
 async def get_portfolio():
-    return read_json(PORTFOLIO_FILE)
+    portfolio = read_json(PORTFOLIO_FILE)
+    config = read_json(CONFIG_FILE)
+    # Merge config into portfolio response
+    portfolio['config'] = config
+    return portfolio
 
 @api_router.put("/portfolio/personal-info")
 async def update_personal_info(info: PersonalInfo):
@@ -341,6 +542,3 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-# Import datetime for ID generation
-from datetime import datetime
