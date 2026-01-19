@@ -1,17 +1,22 @@
 import React from 'react';
-import { Globe, Smartphone, Palette } from 'lucide-react';
+import { Globe, Smartphone, Palette, Code, Database, Cloud, Shield, Zap } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { Card } from './ui/card';
 
 const iconMap = {
   Globe: Globe,
   Smartphone: Smartphone,
-  Palette: Palette
+  Palette: Palette,
+  Code: Code,
+  Database: Database,
+  Cloud: Cloud,
+  Shield: Shield,
+  Zap: Zap
 };
 
 const Services = () => {
   const { portfolioData } = usePortfolio();
-  const services = portfolioData.services;
+  const services = portfolioData?.services || [];
   return (
     <section id="services" className="py-20 bg-gradient-to-b from-slate-900 to-black">
       <div className="container mx-auto px-4">
@@ -27,7 +32,7 @@ const Services = () => {
 
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {services.map((service, index) => {
-            const Icon = iconMap[service.icon];
+            const Icon = iconMap[service.icon] || Globe;
             return (
               <Card
                 key={service.id}
