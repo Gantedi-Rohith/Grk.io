@@ -150,8 +150,8 @@ const EnhancedCursorFollower = () => {
         <div className="relative">
           {/* Outer ring */}
           <div
-            className="w-8 h-8 border-2 border-cyan-400 rounded-full"
-            style={{ animation: 'spin 3s linear infinite' }}
+            className="w-6 h-6 border border-cyan-400 rounded-full opacity-80"
+            style={{ animation: 'spin 4s linear infinite' }}
           />
           {/* Inner dot */}
           <div
