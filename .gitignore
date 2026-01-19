@@ -80,3 +80,7 @@ agenthub/agents/youtube/db
 android-sdk/ archive.zip
 portfolio.zip
 archive.zip
+-e 
+# Environment files
+*.env
+*.env.*
