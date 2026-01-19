@@ -96,6 +96,8 @@ const Hero = () => {
                 size="lg"
                 className="bg-gradient-to-r from-cyan-400 to-teal-400 hover:from-cyan-500 hover:to-teal-500 text-black font-semibold transition-all duration-300 transform hover:scale-110 hover:shadow-2xl hover:shadow-cyan-400/50 animate-pulse-slow"
                 onClick={(e) => scrollToSection(e, '#projects')}
+                onMouseEnter={() => setRobotExpression('excited')}
+                onMouseLeave={() => setRobotExpression('neutral')}
               >
                 View My Work
                 <ArrowRight className="ml-2 animate-bounce-horizontal" size={20} />
@@ -105,6 +107,8 @@ const Hero = () => {
                 variant="outline"
                 className="border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black transition-all duration-300 transform hover:scale-110 backdrop-blur-sm"
                 onClick={(e) => scrollToSection(e, '#contact')}
+                onMouseEnter={() => setRobotExpression('friendly')}
+                onMouseLeave={() => setRobotExpression('neutral')}
               >
                 Get In Touch
               </Button>
