@@ -367,7 +367,7 @@ const Avatar3D = ({ expression = 'neutral', onHoverButton = null }) => {
           height: 480px;
           position: relative;
           transform-style: preserve-3d;
-          filter: drop-shadow(0 0 50px rgba(6, 182, 212, 0.6));
+          filter: drop-shadow(0 0 25px rgba(6, 182, 212, 0.3));
           animation: float-gentle 4s ease-in-out infinite;
           will-change: transform;
         }
