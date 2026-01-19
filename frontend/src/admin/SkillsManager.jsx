@@ -20,27 +20,39 @@ const SkillsManager = () => {
   const [editingSkill, setEditingSkill] = useState(null);
   const [newSkill, setNewSkill] = useState({ name: '', level: 50, category: 'frontend' });
 
-  const handleAdd = () => {
+  const handleAdd = async () => {
     if (!newSkill.name) {
       toast({ title: "Error", description: "Skill name is required", variant: "destructive" });
       return;
     }
-    addSkill(newSkill);
-    setNewSkill({ name: '', level: 50, category: 'frontend' });
-    setIsAdding(false);
-    toast({ title: "Success", description: "Skill added successfully" });
+    try {
+      await addSkill(newSkill);
+      setNewSkill({ name: '', level: 50, category: 'frontend' });
+      setIsAdding(false);
+      toast({ title: "Success", description: "Skill added successfully" });
+    } catch (err) {
+      toast({ title: "Error", description: "Failed to add skill", variant: "destructive" });
+    }
   };
 
-  const handleUpdate = (skillName) => {
-    updateSkill(skillName, editingSkill);
-    setEditingSkill(null);
-    toast({ title: "Success", description: "Skill updated successfully" });
+  const handleUpdate = async (skillName) => {
+    try {
+      await updateSkill(skillName, editingSkill);
+      setEditingSkill(null);
+      toast({ title: "Success", description: "Skill updated successfully" });
+    } catch (err) {
+      toast({ title: "Error", description: "Failed to update skill", variant: "destructive" });
+    }
   };
 
-  const handleDelete = (skillName) => {
+  const handleDelete = async (skillName) => {
     if (window.confirm('Are you sure you want to delete this skill?')) {
-      deleteSkill(skillName);
-      toast({ title: "Success", description: "Skill deleted successfully" });
+      try {
+        await deleteSkill(skillName);
+        toast({ title: "Success", description: "Skill deleted successfully" });
+      } catch (err) {
+        toast({ title: "Error", description: "Failed to delete skill", variant: "destructive" });
+      }
     }
   };
 

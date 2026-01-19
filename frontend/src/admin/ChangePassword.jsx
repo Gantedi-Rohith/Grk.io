@@ -16,7 +16,7 @@ const ChangePassword = () => {
   });
   const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
@@ -30,19 +30,28 @@ const ChangePassword = () => {
       return;
     }
 
-    const success = changePassword(formData.currentPassword, formData.newPassword);
-    
-    if (success) {
-      toast({
-        title: "Password Changed",
-        description: "Your password has been updated successfully"
-      });
-      setFormData({ currentPassword: '', newPassword: '', confirmPassword: '' });
-    } else {
-      setError('Current password is incorrect');
+    try {
+      const success = await changePassword(formData.currentPassword, formData.newPassword);
+      
+      if (success) {
+        toast({
+          title: "Password Changed",
+          description: "Your password has been updated successfully"
+        });
+        setFormData({ currentPassword: '', newPassword: '', confirmPassword: '' });
+      } else {
+        setError('Current password is incorrect');
+        toast({
+          title: "Error",
+          description: "Current password is incorrect",
+          variant: "destructive"
+        });
+      }
+    } catch (err) {
+      setError('Failed to change password. Please try again.');
       toast({
         title: "Error",
-        description: "Current password is incorrect",
+        description: "Server error occurred",
         variant: "destructive"
       });
     }

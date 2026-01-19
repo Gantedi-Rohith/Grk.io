@@ -16,13 +16,13 @@ const AdminLogin = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setIsLoading(true);
 
-    setTimeout(() => {
-      const success = login(username, password);
+    try {
+      const success = await login(username, password);
       if (success) {
         toast({
           title: "Login Successful",
@@ -37,8 +37,16 @@ const AdminLogin = () => {
           variant: "destructive"
         });
       }
+    } catch (err) {
+      setError('Login failed. Please try again.');
+      toast({
+        title: "Login Failed",
+        description: "Server error occurred",
+        variant: "destructive"
+      });
+    } finally {
       setIsLoading(false);
-    }, 500);
+    }
   };
 
   return (

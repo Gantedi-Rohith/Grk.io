@@ -24,13 +24,21 @@ const PersonalInfoForm = () => {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    updatePersonalInfo(formData);
-    toast({
-      title: "Profile Updated",
-      description: "Your personal information has been saved successfully."
-    });
+    try {
+      await updatePersonalInfo(formData);
+      toast({
+        title: "Profile Updated",
+        description: "Your personal information has been saved successfully."
+      });
+    } catch (err) {
+      toast({
+        title: "Error",
+        description: "Failed to update profile. Please try again.",
+        variant: "destructive"
+      });
+    }
   };
 
   return (
