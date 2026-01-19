@@ -131,7 +131,7 @@ const EnhancedCursorFollower = () => {
       
       {/* Large pulsing glow effect */}
       <div
-        ref={cursorGlowRef}
+        ref={cursorOutlineRef}
         className="fixed top-0 left-0 w-96 h-96 pointer-events-none z-50 mix-blend-screen"
         style={{
           background: 'radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, rgba(20, 184, 166, 0.1) 30%, transparent 70%)',
